@@ -1,0 +1,201 @@
+/* AGOS welcome page overrides. Load after auth.css. */
+.welcome-page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 3vh, 30px);
+    padding: 28px 20px;
+    background-color: #b98b70;
+    background-image: linear-gradient(180deg,
+        rgba(255, 205, 160, .36) 0%,
+        rgba(255, 164, 92, .24) 38%,
+        rgba(174, 108, 65, .12) 65%,
+        rgba(66, 43, 32, .43) 100%),
+        url('../assets/images/ferry-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.welcome-page .welcome-header {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: min(220px, 100%);
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(66, 43, 32, .16);
+}
+.welcome-page .agos-logo {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    height: auto;
+    object-fit: contain;
+    filter: none;
+}
+.welcome-page .welcome-hero {
+    flex: 0 0 auto;
+    display: flex;
+    width: 100%;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+}
+.welcome-page .welcome-content {
+    width: 100%;
+    max-width: 680px;
+}
+.welcome-page .welcome-card {
+    box-sizing: border-box;
+    width: 100%;
+    padding: clamp(24px, 4vw, 48px);
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 16px 48px rgba(55, 35, 24, .22);
+}
+.welcome-page .tagline {
+    display: inline-block;
+    background: #eaf3fc;
+    color: var(--primary-dark, #103858);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 24px;
+    margin: 0 0 18px;
+}
+.welcome-page .welcome-card h1 {
+    color: var(--primary-dark, #103858);
+    font-size: clamp(34px, 4.5vw, 56px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin: 0 0 14px;
+}
+.welcome-page .welcome-description {
+    color: var(--muted, #526b85);
+    font-size: clamp(14px, 1.5vw, 17px);
+    line-height: 1.6;
+    margin: 0 0 22px;
+}
+.welcome-page .welcome-features {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 0 0 26px;
+}
+.welcome-page .feature {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-dark, #103858);
+}
+.welcome-page .feature + .feature {
+    border-left: 1px solid var(--border, #d4dfeb);
+}
+.welcome-page .feature svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--primary, #095ba8);
+}
+.welcome-page .welcome-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.welcome-page .welcome-buttons .btn {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    background: #fff;
+    color: var(--primary-dark, #103858);
+    border: 1.5px solid var(--primary, #095ba8);
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: none;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.welcome-page .welcome-buttons .btn svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    transform: none;
+}
+.welcome-page .staff-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted, #526b85);
+    font-size: 12px;
+    margin: 8px 0;
+}
+.welcome-page .staff-divider::before,
+.welcome-page .staff-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border, #d4dfeb);
+}
+@media (hover: hover) and (pointer: fine) {
+    .welcome-page .welcome-buttons .btn:hover {
+        background: #eaf3ff;
+        color: var(--primary-dark, #103858);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 14px rgba(9, 91, 168, .14);
+    }
+    .welcome-page .welcome-buttons .btn:hover .button-arrow {
+        transform: translateX(4px);
+    }
+    .welcome-page .agos-logo:hover { transform: none; }
+}
+.welcome-page .welcome-buttons .btn:active {
+    transform: scale(.98);
+    background: #eaf3ff;
+    box-shadow: none;
+}
+.welcome-page .welcome-buttons .btn:focus-visible {
+    outline: 3px solid #095ba8;
+    outline-offset: 4px;
+}
+@media (max-width: 767px) {
+    .welcome-page { padding: 24px 16px; }
+    .welcome-page .welcome-header { width: min(180px, 100%); padding: 8px 16px; }
+    .welcome-page .welcome-card { border-radius: 22px; }
+    .welcome-page .feature { font-size: 12px; gap: 5px; }
+    .welcome-page .feature svg { width: 17px; height: 17px; }
+}
+@media (max-width: 360px) {
+    .welcome-page .welcome-card { padding: 20px 16px; }
+    .welcome-page .feature { flex-direction: column; }
+    .welcome-page .tagline { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .welcome-page .welcome-buttons .btn,
+    .welcome-page .welcome-buttons .btn svg {
+        transition: none;
+        transform: none !important;
+    }
+}

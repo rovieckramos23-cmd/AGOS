@@ -1,0 +1,1019 @@
+
+/* =========================================
+   AGOS - PASSENGER E-TICKET
+   ========================================= */
+
+.ticket-page {
+    --ticket-primary: #095BA8;
+    --ticket-dark: #0B395F;
+    --ticket-secondary: #438FE5;
+    --ticket-background: #F1F5F8;
+    --ticket-white: #FFFFFF;
+    --ticket-text: #102D46;
+    --ticket-muted: #71859A;
+    --ticket-border: #D5E0EB;
+    --ticket-success: #16A34A;
+    --ticket-danger: #DC2626;
+
+    min-height: 100vh;
+    background: var(--ticket-background);
+    color: var(--ticket-text);
+    font-family: "Inter", sans-serif;
+}
+
+.ticket-page * {
+    box-sizing: border-box;
+}
+
+.ticket-page [hidden],
+.ticket-page[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   PAGE HEADER
+   ========================================= */
+
+.ticket-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 40px;
+    background: var(--ticket-white);
+    border-bottom: 1px solid var(--ticket-border);
+}
+
+.ticket-header .back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    color: var(--ticket-primary);
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+.ticket-header .back-button:hover {
+    background: #E8F1FA;
+}
+
+.ticket-header .back-button svg {
+    width: 23px;
+    height: 23px;
+}
+
+.ticket-header .header-title {
+    flex: 1;
+}
+
+.ticket-header h1 {
+    margin: 0 0 5px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.ticket-header p {
+    margin: 0;
+    color: var(--ticket-muted);
+    font-size: 12px;
+}
+
+.ticket-header .header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ticket-primary);
+}
+
+.ticket-header .header-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+/* =========================================
+   MAIN CONTAINER
+   ========================================= */
+
+.ticket-container {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 30px 20px 40px;
+}
+
+/* =========================================
+   STATUS MESSAGES
+   ========================================= */
+
+.ticket-message {
+    margin-bottom: 18px;
+    padding: 15px 18px;
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.ticket-message.success {
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+    color: #15803D;
+}
+
+.ticket-message.warning {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    color: #92400E;
+}
+
+.ticket-message.error {
+    background: #FEF2F2;
+    border-color: #FECACA;
+    color: #B91C1C;
+}
+
+/* =========================================
+   LOADING AND ERROR STATES
+   ========================================= */
+
+.ticket-loading,
+.ticket-error {
+    padding: 48px 25px;
+    background: var(--ticket-white);
+    border: 1px solid var(--ticket-border);
+    border-radius: 18px;
+    text-align: center;
+}
+
+.ticket-loading h2,
+.ticket-error h2 {
+    margin: 20px 0 10px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.ticket-loading p,
+.ticket-error p {
+    margin: 0 0 22px;
+    color: var(--ticket-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.ticket-loading .loading-spinner {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto;
+    border: 4px solid #DCE8F5;
+    border-top-color: var(--ticket-primary);
+    border-radius: 50%;
+    animation: ticket-spin 0.8s linear infinite;
+}
+
+@keyframes ticket-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.ticket-error .error-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto;
+    background: #FEE2E2;
+    color: var(--ticket-danger);
+    border-radius: 50%;
+}
+
+.ticket-error .error-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.ticket-error .primary-button,
+.ticket-error .secondary-button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* =========================================
+   E-TICKET CARD
+   ========================================= */
+
+.e-ticket {
+    overflow: hidden;
+    background: var(--ticket-white);
+    border: 1px solid var(--ticket-border);
+    border-radius: 22px;
+    box-shadow: 0 8px 28px rgba(11, 57, 95, 0.08);
+}
+
+/* =========================================
+   BLUE TICKET HEADER
+   ========================================= */
+
+.e-ticket-header {
+    padding: 26px;
+    color: var(--ticket-white);
+    background: linear-gradient(
+        135deg,
+        #095BA8 0%,
+        #0B395F 100%
+    );
+}
+
+.ticket-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.brand-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-identity svg {
+    width: 32px;
+    height: 32px;
+}
+
+.brand-identity span {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.ticket-type {
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+}
+
+/* =========================================
+   ROUTE INFORMATION
+   ========================================= */
+
+.ticket-route {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding-top: 26px;
+}
+
+.route-station {
+    min-width: 0;
+}
+
+.route-station.destination {
+    text-align: right;
+}
+
+.route-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #C8DDF0;
+    font-size: 12px;
+}
+
+.route-station h2 {
+    margin: 0 0 8px;
+    color: #FFFFFF;
+    font-size: clamp(21px, 5.5vw, 32px);
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    white-space: nowrap;
+}
+
+.route-station p {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.route-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+}
+
+.route-arrow svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* =========================================
+   TICKET BODY
+   ========================================= */
+
+.e-ticket-body {
+    padding: 26px;
+}
+
+.ticket-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.ticket-status-row > span:first-child {
+    color: var(--ticket-muted);
+    font-size: 13px;
+}
+
+/* =========================================
+   TICKET STATUS BADGES
+   ========================================= */
+
+.ticket-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 13px;
+    background: #F1F5F9;
+    color: #64748B;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ticket-status.confirmed {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.ticket-status.checked_in {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.ticket-status.onboard {
+    background: #CCFBF1;
+    color: #0F766E;
+}
+
+.ticket-status.completed {
+    background: #E0E7FF;
+    color: #4338CA;
+}
+
+.ticket-status.expired,
+.ticket-status.no_show {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.ticket-status.cancelled,
+.ticket-status.revoked,
+.ticket-status.unavailable {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* =========================================
+   PASSENGER AND TRIP DETAILS
+   ========================================= */
+
+.ticket-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 22px;
+}
+
+.ticket-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.detail-label {
+    color: var(--ticket-muted);
+    font-size: 12px;
+}
+
+.ticket-detail strong {
+    color: var(--ticket-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   TICKET PERFORATION
+   ========================================= */
+
+.ticket-perforation {
+    position: relative;
+    margin: 30px -26px;
+    border-top: 2px dashed var(--ticket-border);
+}
+
+.ticket-perforation::before,
+.ticket-perforation::after {
+    position: absolute;
+    top: -13px;
+    width: 24px;
+    height: 24px;
+    background: var(--ticket-background);
+    border: 1px solid var(--ticket-border);
+    border-radius: 50%;
+    content: "";
+}
+
+.ticket-perforation::before {
+    left: -13px;
+}
+
+.ticket-perforation::after {
+    right: -13px;
+}
+
+/* =========================================
+   QR CODE SECTION
+   ========================================= */
+
+.qr-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.qr-section h2 {
+    margin: 0 0 20px;
+    color: var(--ticket-text);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.qr-code-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 20px;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid var(--ticket-border);
+    border-radius: 14px;
+}
+
+.qr-code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    background: #FFFFFF;
+}
+
+.qr-code canvas,
+.qr-code img {
+    max-width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+/* =========================================
+   UNAVAILABLE QR STATE
+   ========================================= */
+
+.qr-unavailable {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 200px;
+    margin-bottom: 20px;
+    padding: 24px;
+    background: #F8FAFC;
+    border: 1px dashed var(--ticket-border);
+    border-radius: 14px;
+}
+
+.qr-unavailable svg {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 15px;
+    color: var(--ticket-muted);
+}
+
+.qr-unavailable h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.qr-unavailable p {
+    max-width: 260px;
+    margin: 0;
+    color: var(--ticket-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   TICKET REFERENCE
+   ========================================= */
+
+.ticket-reference-label {
+    margin-bottom: 7px;
+    color: var(--ticket-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ticket-number {
+    color: var(--ticket-text);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    overflow-wrap: anywhere;
+}
+
+.qr-instruction {
+    max-width: 320px;
+    margin: 12px 0 0;
+    color: var(--ticket-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   CHECK-IN REMINDER
+   ========================================= */
+
+.check-in-reminder {
+    margin-top: 26px;
+    padding: 20px;
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 14px;
+    color: #92400E;
+}
+
+.reminder-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.reminder-heading svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: #B45309;
+}
+
+.reminder-heading h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.deadline-time {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.check-in-reminder p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   CHECK-IN COUNTDOWN
+   ========================================= */
+
+.countdown-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid #EBD7AF;
+}
+
+.countdown-wrapper span {
+    font-size: 12px;
+}
+
+.ticket-countdown {
+    font-size: 30px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+}
+
+.check-in-reminder.urgent {
+    background: #FFF7ED;
+    border-color: #FDBA74;
+    color: #C2410C;
+}
+
+.check-in-reminder.expired {
+    background: #FEF2F2;
+    border-color: #FECACA;
+    color: #B91C1C;
+}
+
+.check-in-reminder.checked-in {
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+    color: #15803D;
+}
+
+/* =========================================
+   TICKET STATUS NOTICE
+   ========================================= */
+
+.ticket-status-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 15px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+    color: #1D4ED8;
+}
+
+.ticket-status-notice svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.ticket-status-notice p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ticket-status-notice.warning {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    color: #92400E;
+}
+
+.ticket-status-notice.error {
+    background: #FEF2F2;
+    border-color: #FECACA;
+    color: #B91C1C;
+}
+
+.ticket-status-notice.success {
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+    color: #15803D;
+}
+
+/* =========================================
+   TICKET FOOTER
+   ========================================= */
+
+.e-ticket-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 17px;
+    background: #E8F1FA;
+    border-top: 1px solid var(--ticket-border);
+    color: var(--ticket-primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.e-ticket-footer svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* =========================================
+   PASSENGER REMINDERS
+   ========================================= */
+
+.passenger-reminders {
+    margin-top: 22px;
+    padding: 22px;
+    background: var(--ticket-white);
+    border: 1px solid var(--ticket-border);
+    border-radius: 16px;
+}
+
+.passenger-reminders h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.passenger-reminders h2 svg {
+    width: 20px;
+    height: 20px;
+    color: var(--ticket-primary);
+}
+
+.passenger-reminders ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.passenger-reminders li {
+    padding-left: 3px;
+    margin-bottom: 11px;
+    color: #526B80;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.passenger-reminders li:last-child {
+    margin-bottom: 0;
+}
+
+.passenger-reminders li::marker {
+    color: var(--ticket-primary);
+}
+
+/* =========================================
+   ACTION BUTTONS
+   ========================================= */
+
+.ticket-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.ticket-page .primary-button,
+.ticket-page .secondary-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 14px 20px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.ticket-page .primary-button {
+    background: var(--ticket-primary);
+    border: 1px solid var(--ticket-primary);
+    color: #FFFFFF;
+}
+
+.ticket-page .primary-button:hover {
+    background: var(--ticket-dark);
+    border-color: var(--ticket-dark);
+}
+
+.ticket-page .secondary-button {
+    background: #FFFFFF;
+    border: 1px solid var(--ticket-primary);
+    color: var(--ticket-primary);
+}
+
+.ticket-page .secondary-button:hover {
+    background: #E8F1FA;
+}
+
+.ticket-page .primary-button svg,
+.ticket-page .secondary-button svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.ticket-page button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.ticket-page button:focus-visible,
+.ticket-page a:focus-visible {
+    outline: 3px solid #438FE5;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   LAST UPDATED
+   ========================================= */
+
+.ticket-last-updated {
+    margin: 17px 0 0;
+    color: var(--ticket-muted);
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .ticket-header {
+        gap: 12px;
+        padding: 17px 16px;
+    }
+
+    .ticket-header h1 {
+        font-size: 19px;
+    }
+
+    .ticket-header p {
+        font-size: 11px;
+    }
+
+    .ticket-container {
+        padding: 20px 15px 30px;
+    }
+
+    .e-ticket {
+        border-radius: 18px;
+    }
+
+    .e-ticket-header {
+        padding: 22px 20px;
+    }
+
+    .brand-identity span {
+        font-size: 25px;
+    }
+
+    .brand-identity svg {
+        width: 27px;
+        height: 27px;
+    }
+
+    .ticket-type {
+        padding: 7px 9px;
+        font-size: 9px;
+    }
+
+    .ticket-route {
+        grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+        gap: 8px;
+        padding-top: 22px;
+    }
+
+    .route-arrow {
+        width: 36px;
+        height: 36px;
+    }
+
+    .route-arrow svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .route-station p {
+        font-size: 13px;
+    }
+
+    .e-ticket-body {
+        padding: 22px 20px;
+    }
+
+    .ticket-details-grid {
+        column-gap: 16px;
+        row-gap: 20px;
+    }
+
+    .ticket-detail strong {
+        font-size: 13px;
+    }
+
+    .ticket-perforation {
+        margin: 26px -20px;
+    }
+
+    .qr-code-wrapper {
+        padding: 22px;
+    }
+
+    .ticket-number {
+        font-size: 14px;
+    }
+
+    .check-in-reminder {
+        padding: 17px;
+    }
+
+    .ticket-countdown {
+        font-size: 27px;
+    }
+
+    .passenger-reminders {
+        padding: 19px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+   ========================================= */
+
+@media (max-width: 360px) {
+
+    .ticket-container {
+        padding: 15px 10px 25px;
+    }
+
+    .e-ticket-header {
+        padding: 20px 15px;
+    }
+
+    .e-ticket-body {
+        padding: 20px 15px;
+    }
+
+    .route-station h2 {
+        font-size: 20px;
+    }
+
+    .ticket-details-grid {
+        column-gap: 12px;
+    }
+
+    .ticket-perforation {
+        margin: 25px -15px;
+    }
+
+    .qr-code-wrapper {
+        padding: 16px;
+    }
+
+    .ticket-type {
+        font-size: 8px;
+    }
+
+    .ticket-countdown {
+        font-size: 24px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ticket-page *,
+    .ticket-page *::before,
+    .ticket-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

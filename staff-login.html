@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Login | AGOS</title>
+
+    <!-- Favicon -->
+    <link rel="icon"
+        type="image/png"
+        href="assets/logos/agos-logo.png">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/staff-login.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <main class="staff-login-page">
+
+        <!-- LEFT SIDE - FERRY BACKGROUND -->
+
+        <section class="staff-banner">
+
+            <div class="staff-banner-content">
+
+                <span class="staff-banner-label">
+                    PASIG RIVER FERRY SERVICE
+                </span>
+
+                <h1>
+                    Connecting people.
+                    <br>
+                    Managing journeys.
+                </h1>
+
+                <p>
+                    A smarter and more organized
+                    ferry operation with AGOS.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE - LOGIN PANEL -->
+
+        <section class="staff-panel">
+
+            <!-- Back Button -->
+
+            <a href="index.html"
+                class="staff-back">
+
+                <i data-lucide="arrow-left"></i>
+
+                <span>Back to AGOS</span>
+
+            </a>
+
+
+            <div class="staff-container">
+
+                <!-- AGOS Logo -->
+
+                <img
+                    src="assets/logos/agos-logo.png"
+                    alt="AGOS Logo"
+                    class="staff-logo">
+
+
+                <!-- Page Heading -->
+
+                <div class="staff-heading">
+
+                    <h2>Staff Portal</h2>
+
+                    <p>
+                        Pasig River Ferry Service
+                    </p>
+
+                </div>
+
+
+                <!-- Authorization Notice -->
+
+                <div class="staff-notice">
+
+                    <i data-lucide="shield-check"></i>
+
+                    <p>
+                        For authorized administrators
+                        and Coast Guard personnel only.
+                    </p>
+
+                </div>
+
+
+                <!-- STAFF LOGIN FORM -->
+
+                <form id="staffLoginForm">
+
+                    <!-- Email Address -->
+
+                    <div class="staff-field">
+
+                        <label for="staffEmail">
+                            Email Address
+                        </label>
+
+                        <div class="staff-input">
+
+                            <i data-lucide="mail"></i>
+
+                            <input
+                                type="email"
+                                id="staffEmail"
+                                name="email"
+                                placeholder="Enter your staff email"
+                                autocomplete="username"
+                                maxlength="254"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="staff-field">
+
+                        <label for="staffPassword">
+                            Password
+                        </label>
+
+                        <div class="staff-input">
+
+                            <i data-lucide="lock"></i>
+
+                            <input
+                                type="password"
+                                id="staffPassword"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                id="toggleStaffPassword"
+                                class="staff-password-toggle"
+                                aria-label="Show password"
+                                aria-pressed="false">
+
+                                <i data-lucide="eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Login Message -->
+
+                    <p
+                        id="staffLoginMessage"
+                        class="staff-message"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+
+                    <!-- Sign In Button -->
+
+                    <button
+                        type="submit"
+                        id="staffLoginButton"
+                        class="staff-login-button"
+                        disabled>
+
+                        <span>Sign In</span>
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+
+                <!-- Passenger Login Link -->
+
+                <div class="staff-passenger-link">
+
+                    <p>Not a staff member?</p>
+
+                    <a href="login.html">
+                        Go to Passenger Login
+                    </a>
+
+                </div>
+
+
+                <!-- Footer -->
+
+                <footer class="staff-footer">
+
+                    <i data-lucide="shield"></i>
+
+                    <span>
+                        AGOS · Authorized Personnel Portal
+                    </span>
+
+                </footer>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Supabase -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+
+    <script src="js/supabase.js"></script>
+
+
+    <!-- Staff Login JavaScript -->
+
+    <script src="js/staff-login.js"></script>
+
+
+    <!-- Initialize Icons -->
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

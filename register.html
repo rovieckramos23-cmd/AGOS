@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AGOS | Create Account</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/register.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <main class="register-page">
+
+        <!-- DESKTOP BACKGROUND -->
+
+        <section class="register-banner">
+
+            <div class="tagline">
+                Let's cross the river together.
+            </div>
+
+        </section>
+
+
+        <!-- REGISTRATION PANEL -->
+
+        <section class="register-panel">
+
+            <header class="register-header">
+
+                <a href="index.html"
+                   class="register-back"
+                   aria-label="Go back">
+
+                    <i data-lucide="arrow-left"></i>
+
+                </a>
+
+                <h2>Create Account</h2>
+
+            </header>
+
+
+            <div class="register-container">
+
+                <img
+                    src="assets/logos/agos-logo.png"
+                    alt="AGOS"
+                    class="register-logo"
+                >
+
+                <p class="register-subtitle">
+                    Join us for a smoother commute.
+                </p>
+
+
+                <!-- REGISTRATION FORM -->
+
+                <form id="registerForm">
+
+                    <!-- FULL NAME -->
+
+                    <div class="register-field">
+
+                        <label for="fullName">
+                            FULL NAME
+                        </label>
+
+                        <div class="login-input">
+
+                            <i data-lucide="user-round"></i>
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL ADDRESS -->
+
+                    <div class="register-field">
+
+                        <label for="registerEmail">
+                            EMAIL ADDRESS
+                        </label>
+
+                        <div class="login-input">
+
+                            <i data-lucide="mail"></i>
+
+                            <input
+                                type="email"
+                                id="registerEmail"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MOBILE NUMBER -->
+
+                    <div class="register-field">
+
+                        <label for="mobileNumber">
+                            MOBILE NUMBER
+                        </label>
+
+                        <div class="login-input">
+
+                            <i data-lucide="phone"></i>
+
+                            <input
+                                type="tel"
+                                id="mobileNumber"
+                                placeholder="09XXXXXXXXX"
+                                autocomplete="tel"
+                                inputmode="numeric"
+                                maxlength="11"
+                                pattern="09[0-9]{9}"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="register-field">
+
+                        <label for="registerPassword">
+                            PASSWORD
+                        </label>
+
+                        <div class="login-input">
+
+                            <i data-lucide="lock-keyhole"></i>
+
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle register-toggle"
+                                data-target="registerPassword"
+                                aria-label="Show password"
+                            >
+
+                                <i data-lucide="eye"></i>
+
+                            </button>
+
+                        </div>
+
+                        <small class="password-hint">
+                            Use at least 8 characters.
+                        </small>
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="register-field">
+
+                        <label for="confirmPassword">
+                            CONFIRM PASSWORD
+                        </label>
+
+                        <div class="login-input">
+
+                            <i data-lucide="lock-keyhole"></i>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm your password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle register-toggle"
+                                data-target="confirmPassword"
+                                aria-label="Show password"
+                            >
+
+                                <i data-lucide="eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TERMS AND CONDITIONS -->
+
+                    <div class="register-terms">
+
+                        <input
+                            type="checkbox"
+                            id="agreeTerms"
+                            aria-label="Agree to Terms and Conditions and Privacy Policy"
+                            required
+                        >
+
+                        <div>
+
+                            <label for="agreeTerms">
+                                I agree to the
+                            </label>
+
+                            <button
+                                type="button"
+                                class="policy-link"
+                                onclick="document.getElementById('termsModal').showModal()"
+                            >
+                                Terms and Conditions
+                            </button>
+
+                            and
+
+                            <button
+                                type="button"
+                                class="policy-link"
+                                onclick="document.getElementById('privacyModal').showModal()"
+                            >
+                                Privacy Policy.
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- VALIDATION MESSAGE -->
+
+                    <p id="registerMessage" role="status"></p>
+
+
+                    <!-- SIGN UP BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+
+                        Sign Up
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+
+                <!-- LOGIN LINK -->
+
+                <p class="login-register">
+
+                    Already have an account?
+
+                    <a href="login.html">Log in</a>
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         TERMS AND CONDITIONS MODAL
+    ========================================= -->
+
+    <dialog
+        id="termsModal"
+        class="policy-modal"
+        aria-labelledby="termsTitle"
+    >
+
+        <div class="policy-header">
+
+            <h2 id="termsTitle">
+                Terms and Conditions
+            </h2>
+
+            <button
+                type="button"
+                class="policy-close"
+                aria-label="Close Terms and Conditions"
+                onclick="this.closest('dialog').close()"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <div class="policy-body">
+
+            <p>
+                Welcome to AGOS: A Web and Mobile-based
+                Ferry Operations Monitoring and Passenger
+                Assistance System for the Pasig River
+                Ferry Service.
+            </p>
+
+
+            <h3>1. Account Registration</h3>
+
+            <p>
+                Passengers must provide accurate,
+                complete, and updated personal
+                information when creating an account.
+                Users are responsible for maintaining
+                the confidentiality of their account
+                credentials.
+            </p>
+
+
+            <h3>2. Seat Reservation</h3>
+
+            <p>
+                Each passenger account may reserve
+                one seat per scheduled ferry trip.
+                Reservations are subject to available
+                capacity and official schedules
+                provided by the Pasig River Ferry
+                Service.
+            </p>
+
+
+            <h3>3. Boarding and QR Check-in</h3>
+
+            <p>
+                Passengers must present their valid
+                AGOS QR ticket at their designated
+                boarding station at least 30 minutes
+                before scheduled departure.
+            </p>
+
+            <p>
+                Reservations that remain unscanned
+                at the 30-minute cutoff will be
+                released and may become available
+                to other passengers.
+            </p>
+
+
+            <h3>4. Walk-in Passengers</h3>
+
+            <p>
+                Walk-in passengers may be accommodated
+                depending on available ferry capacity
+                and the boarding procedures implemented
+                by authorized station personnel.
+            </p>
+
+
+            <h3>5. Ferry Operations</h3>
+
+            <p>
+                Ferry schedules may be delayed,
+                modified, or cancelled by authorized
+                personnel due to operational concerns
+                or safety requirements.
+            </p>
+
+            <p>
+                Passengers are encouraged to monitor
+                official announcements through AGOS.
+            </p>
+
+
+            <h3>6. Live Ferry Tracking</h3>
+
+            <p>
+                Ferry tracking is provided to help
+                passengers monitor ferry movements.
+                Location accuracy may be affected
+                by GPS availability, internet
+                connectivity, and technical limitations.
+            </p>
+
+
+            <h3>7. Passenger Responsibilities</h3>
+
+            <p>
+                Passengers must follow station
+                regulations, boarding procedures,
+                and safety instructions provided
+                by authorized personnel.
+            </p>
+
+
+            <h3>8. Proper System Usage</h3>
+
+            <p>
+                Users must not create fraudulent
+                reservations, impersonate other
+                passengers, misuse QR tickets,
+                or interfere with the AGOS system.
+            </p>
+
+
+            <h3>9. Changes to Terms</h3>
+
+            <p>
+                These Terms and Conditions may be
+                updated to reflect changes in ferry
+                operations, system functionality,
+                and applicable requirements.
+            </p>
+
+        </div>
+
+
+        <div class="policy-footer">
+
+            <button
+                type="button"
+                class="btn btn-primary policy-done"
+                onclick="this.closest('dialog').close()"
+            >
+                Done
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ========================================
+         PRIVACY POLICY MODAL
+    ========================================= -->
+
+    <dialog
+        id="privacyModal"
+        class="policy-modal"
+        aria-labelledby="privacyTitle"
+    >
+
+        <div class="policy-header">
+
+            <h2 id="privacyTitle">
+                Privacy Policy
+            </h2>
+
+            <button
+                type="button"
+                class="policy-close"
+                aria-label="Close Privacy Policy"
+                onclick="this.closest('dialog').close()"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <div class="policy-body">
+
+            <p>
+                AGOS is designed to respect passenger
+                privacy and protect personal information
+                in accordance with applicable requirements,
+                including Republic Act No. 10173,
+                otherwise known as the Data Privacy
+                Act of 2012.
+            </p>
+
+
+            <h3>1. Personal Information Collected</h3>
+
+            <p>
+                AGOS may collect the following
+                information for passenger registration
+                and ferry operations:
+            </p>
+
+            <ul>
+
+                <li>Full name</li>
+                <li>Email address</li>
+                <li>Mobile number</li>
+                <li>Complete address</li>
+                <li>Profession or occupation</li>
+                <li>Gender</li>
+                <li>Electronic signature</li>
+                <li>Reservation records</li>
+                <li>Boarding and check-in records</li>
+                <li>Passenger assistance requests</li>
+                <li>Feedback and complaints</li>
+
+            </ul>
+
+
+            <h3>2. Purpose of Data Collection</h3>
+
+            <p>
+                Passenger information is intended
+                to be used for:
+            </p>
+
+            <ul>
+
+                <li>Account creation and management</li>
+                <li>Passenger identity verification</li>
+                <li>Ferry seat reservations</li>
+                <li>QR ticket generation and verification</li>
+                <li>Passenger manifest preparation</li>
+                <li>Ferry capacity monitoring</li>
+                <li>Passenger assistance services</li>
+                <li>Operational reports and statistics</li>
+
+            </ul>
+
+
+            <h3>3. Information Access and Sharing</h3>
+
+            <p>
+                Passenger information must only be
+                accessed by authorized personnel
+                according to their assigned roles
+                and responsibilities.
+            </p>
+
+            <p>
+                Information may be shared with
+                relevant authorities when necessary
+                for legitimate operational or
+                legal purposes.
+            </p>
+
+
+            <h3>4. Data Security</h3>
+
+            <p>
+                AGOS aims to implement appropriate
+                security measures to protect passenger
+                information against unauthorized access,
+                disclosure, alteration, and loss.
+            </p>
+
+
+            <h3>5. Data Retention</h3>
+
+            <p>
+                Personal information should only be
+                retained for as long as necessary
+                to fulfill its intended purpose
+                and applicable legal requirements.
+            </p>
+
+
+            <h3>6. Passenger Privacy Rights</h3>
+
+            <p>
+                Subject to applicable laws and
+                requirements, passengers may exercise
+                their data privacy rights, including:
+            </p>
+
+            <ul>
+
+                <li>Right to be informed</li>
+                <li>Right to access personal information</li>
+                <li>Right to correct inaccurate information</li>
+                <li>Right to object to applicable processing</li>
+                <li>Right to erasure or blocking</li>
+                <li>Right to data portability</li>
+                <li>Right to file a complaint</li>
+                <li>Right to damages when applicable</li>
+
+            </ul>
+
+
+            <h3>7. Location Tracking</h3>
+
+            <p>
+                AGOS ferry tracking is designed to use
+                GPS location information from authorized
+                Coast Guard personnel during active
+                ferry trips.
+            </p>
+
+            <p>
+                Continuous passenger GPS tracking
+                is not required for the ferry
+                tracking feature.
+            </p>
+
+
+            <h3>8. Policy Updates</h3>
+
+            <p>
+                This Privacy Policy may be updated
+                to reflect changes in system
+                functionality, operational procedures,
+                and applicable privacy requirements.
+            </p>
+
+        </div>
+
+
+        <div class="policy-footer">
+
+            <button
+                type="button"
+                class="btn btn-primary policy-done"
+                onclick="this.closest('dialog').close()"
+            >
+                Done
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- JAVASCRIPT -->
+
+   
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="js/supabase.js"></script>
+
+<script src="js/auth.js"></script>
+
+
+    <script>
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+    </script>
+
+</body>
+
+</html>

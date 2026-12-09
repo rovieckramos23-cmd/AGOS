@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>Account | AGOS</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="../assets/logos/agos-logo.png">
+
+    <link rel="stylesheet" href="../css/global.css">
+
+    <link rel="stylesheet" href="../css/passenger.css">
+
+    <link rel="stylesheet" href="../css/account.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+
+</head>
+
+<body class="passenger-page account-page">
+
+    <div class="dashboard-layout" data-protected hidden>
+
+        <!-- ========================================
+             DESKTOP SIDEBAR
+        ========================================= -->
+
+        <aside class="dashboard-sidebar">
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="../assets/logos/agos-logo.png"
+                    alt="AGOS Logo"
+                    class="sidebar-logo"
+                >
+
+                <p>Pasig River Ferry Service</p>
+
+            </div>
+
+            <nav class="sidebar-nav"
+                 aria-label="Desktop navigation">
+
+                <!-- HOME -->
+
+                <a href="dashboard.html"
+                   class="nav-link">
+
+                    <i data-lucide="house"></i>
+
+                    <span>Home</span>
+
+                </a>
+
+                <!-- SCHEDULES -->
+
+                <a href="schedules.html"
+                   class="nav-link">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span>Schedules</span>
+
+                </a>
+
+                <!-- LIVE TRACKING -->
+
+                <a href="tracking.html"
+                   class="nav-link">
+
+                    <i data-lucide="map-pin"></i>
+
+                    <span>Live Tracking</span>
+
+                </a>
+
+                <!-- ANNOUNCEMENTS -->
+
+                <a href="announcements.html"
+                   class="nav-link">
+
+                    <i data-lucide="bell"></i>
+
+                    <span>Announcements</span>
+
+                </a>
+
+                <!-- MY BOOKING -->
+
+                <a href="bookings.html"
+                   class="nav-link">
+
+                    <i data-lucide="ticket"></i>
+
+                    <span>My Booking</span>
+
+                </a>
+
+                <!-- ACCOUNT -->
+
+                <a href="account.html"
+                   class="nav-link active"
+                   aria-current="page">
+
+                    <i data-lucide="user-round"></i>
+
+                    <span>Account</span>
+
+                </a>
+
+            </nav>
+
+            <!-- SIDEBAR LOGOUT -->
+
+            <button type="button"
+                    class="sidebar-logout"
+                    data-logout>
+
+                <i data-lucide="log-out"></i>
+
+                <span>Logout</span>
+
+            </button>
+
+        </aside>
+
+        <!-- ========================================
+             MAIN CONTENT
+        ========================================= -->
+
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+
+            <header class="dashboard-header">
+
+                <div class="account-header-left">
+
+                    <a href="dashboard.html"
+                       class="account-back-button"
+                       aria-label="Back to dashboard">
+
+                        <i data-lucide="arrow-left"></i>
+
+                    </a>
+
+                    <div class="dashboard-heading">
+
+                        <h1>Account</h1>
+
+                    </div>
+
+                </div>
+
+                <!-- NOTIFICATION BUTTON -->
+
+                <a href="announcements.html"
+                   class="account-notification-button"
+                   aria-label="Announcements">
+
+                    <i data-lucide="bell"></i>
+
+                </a>
+
+            </header>
+
+            <!-- ========================================
+                 ACCOUNT CONTENT
+            ========================================= -->
+
+            <div class="dashboard-content account-content">
+
+                <div class="account-container">
+
+                    <!-- PROFILE CARD -->
+
+                    <section class="account-profile-card">
+
+                        <div class="account-avatar"
+                             id="profileInitials">
+
+                            --
+
+                        </div>
+
+                        <div class="account-profile-details">
+
+                            <h2 id="profileName">
+
+                                Loading profile...
+
+                            </h2>
+
+                            <p id="profileEmail">
+
+                                Loading email...
+
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                    <!-- ========================================
+                         PASSENGER STATISTICS
+                    ========================================= -->
+
+                    <section class="account-statistics"
+                             aria-label="Passenger statistics">
+
+                        <!-- TOTAL BOOKINGS -->
+
+                        <div class="account-stat-item">
+
+                            <i data-lucide="ticket"></i>
+
+                            <strong id="totalBookings">
+                                --
+                            </strong>
+
+                            <span>Total Bookings</span>
+
+                        </div>
+
+                        <!-- TRIPS TAKEN -->
+
+                        <div class="account-stat-item">
+
+                            <i data-lucide="calendar-days"></i>
+
+                            <strong id="tripsTaken">
+                                --
+                            </strong>
+
+                            <span>Trips Taken</span>
+
+                        </div>
+
+                        <!-- RATING -->
+
+                        <div class="account-stat-item">
+
+                            <i data-lucide="star"></i>
+
+                            <strong id="passengerRating">
+                                --
+                            </strong>
+
+                            <span>Rating</span>
+
+                        </div>
+
+                    </section>
+
+                    <!-- ACCOUNT ERROR MESSAGE -->
+
+                    <p id="accountError"
+                       class="account-error"
+                       role="alert"
+                       hidden>
+                    </p>
+
+                    <!-- ========================================
+                         ACCOUNT MENU
+                    ========================================= -->
+
+                    <section class="account-menu"
+                             aria-label="Account options">
+
+                        <!-- PERSONAL INFORMATION -->
+
+                        <a href="personal-info.html"
+                           class="account-menu-item">
+
+                            <i data-lucide="user-round"></i>
+
+                            <span>Personal Information</span>
+
+                            <i data-lucide="chevron-right"
+                               class="menu-arrow"></i>
+
+                        </a>
+
+                        <!-- MY BOOKINGS -->
+
+                        <a href="bookings.html"
+                           class="account-menu-item">
+
+                            <i data-lucide="ticket"></i>
+
+                            <span>My Bookings</span>
+
+                            <i data-lucide="chevron-right"
+                               class="menu-arrow"></i>
+
+                        </a>
+
+                        <!-- NOTIFICATION -->
+
+                        <a href="announcements.html"
+                           class="account-menu-item">
+
+                            <i data-lucide="bell"></i>
+
+                            <span>Notification</span>
+
+                            <i data-lucide="chevron-right"
+                               class="menu-arrow"></i>
+
+                        </a>
+
+                        <!-- SETTINGS -->
+
+                        <button type="button"
+                                class="account-menu-item"
+                                id="settingsButton">
+
+                            <i data-lucide="settings"></i>
+
+                            <span>Settings</span>
+
+                            <i data-lucide="chevron-right"
+                               class="menu-arrow"></i>
+
+                        </button>
+
+                        <!-- HELP AND SUPPORT -->
+
+                        <button type="button"
+                                class="account-menu-item"
+                                id="helpSupportButton">
+
+                            <i data-lucide="circle-help"></i>
+
+                            <span>Help &amp; Support</span>
+
+                            <i data-lucide="chevron-right"
+                               class="menu-arrow"></i>
+
+                        </button>
+
+                        <!-- ABOUT AGOS -->
+
+                        <button type="button"
+                                class="account-menu-item"
+                                id="aboutButton">
+
+                            <i data-lucide="info"></i>
+
+                            <span>About AGOS</span>
+
+                            <i data-lucide="chevron-right"
+                               class="menu-arrow"></i>
+
+                        </button>
+
+                    </section>
+
+                    <!-- ACCOUNT LOGOUT BUTTON -->
+
+                    <button type="button"
+                            class="account-logout-button"
+                            data-logout>
+
+                        <i data-lucide="log-out"></i>
+
+                        <span>Log out</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- ========================================
+             MOBILE BOTTOM NAVIGATION
+        ========================================= -->
+
+        <nav class="bottom-navigation"
+             aria-label="Mobile navigation">
+
+            <!-- HOME -->
+
+            <a href="dashboard.html"
+               class="bottom-nav-item">
+
+                <i data-lucide="house"></i>
+
+                <span>Home</span>
+
+            </a>
+
+            <!-- SCHEDULES -->
+
+            <a href="schedules.html"
+               class="bottom-nav-item">
+
+                <i data-lucide="calendar-days"></i>
+
+                <span>Schedules</span>
+
+            </a>
+
+            <!-- ANNOUNCEMENTS -->
+
+            <a href="announcements.html"
+               class="bottom-nav-item">
+
+                <i data-lucide="bell"></i>
+
+                <span>Announcement</span>
+
+            </a>
+
+            <!-- MY BOOKING -->
+
+            <a href="bookings.html"
+               class="bottom-nav-item">
+
+                <i data-lucide="ticket"></i>
+
+                <span>My Booking</span>
+
+            </a>
+
+            <!-- ACCOUNT -->
+
+            <a href="account.html"
+               class="bottom-nav-item active"
+               aria-current="page">
+
+                <i data-lucide="user-round"></i>
+
+                <span>Account</span>
+
+            </a>
+
+        </nav>
+
+    </div>
+
+    <!-- ========================================
+         JAVASCRIPT DEPENDENCIES
+    ========================================= -->
+
+    <!-- SUPABASE LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- SUPABASE CONFIGURATION -->
+
+    <script src="../js/supabase.js"></script>
+
+    <!-- AUTHENTICATION GUARD -->
+
+    <script src="../js/auth-guard.js"></script>
+
+    <!-- ACCOUNT FUNCTIONALITY -->
+
+    <script src="../js/account.js"></script>
+
+    <!-- LOGOUT FUNCTIONALITY -->
+
+    <script src="../js/logout.js"></script>
+
+    <!-- INITIALIZE ICONS -->
+
+    <script>
+
+        if (window.lucide) {
+
+            window.lucide.createIcons();
+
+        }
+
+    </script>
+
+</body>
+</html>

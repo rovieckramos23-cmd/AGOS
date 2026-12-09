@@ -1,0 +1,1052 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>AGOS | Central Station Admin</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/central-admin.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+
+    <!-- Supabase -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- AGOS Scripts -->
+    <script defer src="../js/supabase.js"></script>
+    <script defer src="../js/central-admin-guard.js"></script>
+    <script defer src="../js/central-admin.js"></script>
+</head>
+
+<body>
+
+    <!-- AUTHENTICATION LOADING SCREEN -->
+
+    <div id="authLoading" class="auth-loading">
+        <div class="loading-spinner"></div>
+        <h2>AGOS</h2>
+        <p>Verifying administrator access...</p>
+    </div>
+
+    <!-- ADMIN APPLICATION -->
+
+    <div id="adminApp" class="admin-app" hidden>
+
+        <!-- MOBILE SIDEBAR OVERLAY -->
+
+        <div id="sidebarOverlay"
+             class="sidebar-overlay"
+             hidden>
+        </div>
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon">
+                    <i data-lucide="ship"></i>
+                </div>
+
+                <div class="brand-text">
+                    <h1>AGOS</h1>
+                    <span>Central Station Admin</span>
+                </div>
+
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <nav class="sidebar-navigation"
+                 aria-label="Administrator navigation">
+
+                <p class="nav-label">WORKSPACE</p>
+
+                <button type="button"
+                        class="nav-item active"
+                        data-section="overview"
+                        aria-current="page">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Overview</span>
+
+                </button>
+
+                <p class="nav-label">FERRY OPERATIONS</p>
+
+                <button type="button"
+                        class="nav-item"
+                        data-section="ferries">
+
+                    <i data-lucide="ship"></i>
+                    <span>Ferry Management</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-item"
+                        data-section="schedules">
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Schedule Management</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-item"
+                        data-section="monitoring">
+
+                    <i data-lucide="map"></i>
+                    <span>Live Monitoring</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-item"
+                        data-section="stations">
+
+                    <i data-lucide="building-2"></i>
+                    <span>Station Management</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-item"
+                        data-section="manifests">
+
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Passenger Manifests</span>
+
+                </button>
+
+                <p class="nav-label">PASSENGER SERVICES</p>
+
+                <button type="button"
+                        class="nav-item"
+                        data-section="announcements">
+
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-item"
+                        data-section="feedback">
+
+                    <i data-lucide="message-square"></i>
+                    <span>Reviews &amp; Complaints</span>
+
+                </button>
+
+                <p class="nav-label">ADMINISTRATION</p>
+
+                <button type="button"
+                        class="nav-item"
+                        data-section="accounts">
+
+                    <i data-lucide="users"></i>
+                    <span>Account Management</span>
+
+                </button>
+
+            </nav>
+
+            <!-- SIDEBAR FOOTER -->
+
+            <div class="sidebar-footer">
+
+                <div class="sidebar-divider"></div>
+
+                <div class="sidebar-user">
+
+                    <div class="user-avatar"
+                         id="sidebarAvatar">
+                        CA
+                    </div>
+
+                    <div class="sidebar-user-info">
+
+                        <strong id="sidebarAdminName">
+                            Administrator
+                        </strong>
+
+                        <span>Central Station Admin</span>
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        id="logoutButton"
+                        class="logout-button">
+
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+
+        <div class="main-workspace">
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            id="menuToggle"
+                            class="icon-button menu-toggle"
+                            aria-label="Toggle navigation"
+                            aria-expanded="false"
+                            aria-controls="sidebar">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div class="page-heading">
+
+                        <h2 id="pageTitle">
+                            Operations Dashboard
+                        </h2>
+
+                        <p>Pasig River Ferry Service</p>
+
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="header-date">
+
+                        <i data-lucide="calendar"></i>
+
+                        <span id="headerDate">—</span>
+
+                    </div>
+
+                    <button type="button"
+                            id="notificationButton"
+                            class="icon-button notification-button"
+                            aria-label="Notifications"
+                            disabled>
+
+                        <i data-lucide="bell"></i>
+
+                    </button>
+
+                    <div class="header-avatar"
+                         id="headerAvatar">
+                        CA
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- MAIN CONTENT -->
+
+            <main class="main-content">
+
+                <div id="dashboardMessage"
+                     class="dashboard-message"
+                     role="status"
+                     hidden>
+                </div>
+
+                <!-- OVERVIEW SECTION -->
+
+                <section id="section-overview"
+                         class="dashboard-section">
+
+                    <!-- WELCOME HEADER -->
+
+                    <div class="welcome-section">
+
+                        <div>
+
+                            <p class="welcome-date"
+                               id="welcomeDate">
+                                —
+                            </p>
+
+                            <h1 id="welcomeGreeting">
+                                Welcome, Administrator
+                            </h1>
+
+                            <p class="welcome-description">
+                                Monitor and manage daily ferry
+                                operations across all stations.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="secondary-button"
+                                id="refreshDashboardButton"
+                                disabled>
+
+                            <i data-lucide="refresh-cw"></i>
+                            Refresh Dashboard
+
+                        </button>
+
+                    </div>
+
+                    <!-- OPERATING STATUS -->
+
+                    <div class="operation-banner">
+
+                        <div class="operation-banner-icon">
+                            <i data-lucide="activity"></i>
+                        </div>
+
+                        <div class="operation-banner-content">
+
+                            <h3 id="operationStatusTitle">
+                                Daily Ferry Operations
+                            </h3>
+
+                            <p id="operationStatusDescription">
+                                Waiting for operational data.
+                            </p>
+
+                        </div>
+
+                        <span id="operationStatusBadge"
+                              class="status-badge neutral">
+                            Not loaded
+                        </span>
+
+                    </div>
+
+                    <!-- STATISTICS -->
+
+                    <div class="statistics-grid">
+
+                        <article class="stat-card">
+
+                            <div class="stat-card-top">
+
+                                <div class="stat-icon blue">
+                                    <i data-lucide="ship"></i>
+                                </div>
+
+                                <span class="stat-period">
+                                    Today
+                                </span>
+
+                            </div>
+
+                            <p>Deployed Ferries</p>
+
+                            <h2 id="deployedFerriesCount">—</h2>
+
+                            <span class="stat-description">
+                                Confirmed daily deployments
+                            </span>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <div class="stat-card-top">
+
+                                <div class="stat-icon green">
+                                    <i data-lucide="route"></i>
+                                </div>
+
+                                <span class="stat-period">
+                                    Today
+                                </span>
+
+                            </div>
+
+                            <p>Active Trips</p>
+
+                            <h2 id="activeTripsCount">—</h2>
+
+                            <span class="stat-description">
+                                Trips currently in progress
+                            </span>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <div class="stat-card-top">
+
+                                <div class="stat-icon orange">
+                                    <i data-lucide="users"></i>
+                                </div>
+
+                                <span class="stat-period">
+                                    Live
+                                </span>
+
+                            </div>
+
+                            <p>Passengers Onboard</p>
+
+                            <h2 id="onboardPassengersCount">—</h2>
+
+                            <span class="stat-description">
+                                Actual onboard passengers
+                            </span>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <div class="stat-card-top">
+
+                                <div class="stat-icon purple">
+                                    <i data-lucide="building-2"></i>
+                                </div>
+
+                                <span class="stat-period">
+                                    Today
+                                </span>
+
+                            </div>
+
+                            <p>Active Stations</p>
+
+                            <h2 id="activeStationsCount">—</h2>
+
+                            <span class="stat-description">
+                                Operational ferry stations
+                            </span>
+
+                        </article>
+
+                    </div>
+
+                    <!-- MONITORING AND QUICK ACTIONS -->
+
+                    <div class="overview-grid">
+
+                        <!-- LIVE MONITORING -->
+
+                        <article class="panel monitoring-panel">
+
+                            <div class="panel-header">
+
+                                <div>
+
+                                    <h3>Live Ferry Monitoring</h3>
+
+                                    <p>
+                                        Monitor ferry locations
+                                        along the Pasig River.
+                                    </p>
+
+                                </div>
+
+                                <span class="status-badge neutral"
+                                      id="trackingStatus">
+                                    Not connected
+                                </span>
+
+                            </div>
+
+                            <div id="overviewMap"
+                                 class="overview-map">
+
+                                <div class="map-placeholder">
+
+                                    <i data-lucide="map-pin"></i>
+
+                                    <h3>Ferry Location Map</h3>
+
+                                    <p>
+                                        Live GPS locations will
+                                        appear when tracking
+                                        data becomes available.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="panel-footer">
+
+                                <span id="mapLastUpdated">
+                                    No location data loaded
+                                </span>
+
+                                <button type="button"
+                                        class="text-button"
+                                        data-open-section="monitoring">
+
+                                    View Full Map
+                                    <i data-lucide="arrow-right"></i>
+
+                                </button>
+
+                            </div>
+
+                        </article>
+
+                        <!-- QUICK ACTIONS -->
+
+                        <article class="panel quick-actions-panel">
+
+                            <div class="panel-header">
+
+                                <div>
+
+                                    <h3>Quick Actions</h3>
+
+                                    <p>Manage daily operations.</p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="quick-actions">
+
+                                <button type="button"
+                                        class="quick-action primary-action"
+                                        data-open-section="ferries">
+
+                                    <i data-lucide="ship"></i>
+
+                                    <div>
+                                        <strong>Deploy Ferry</strong>
+                                        <span>Create daily deployment</span>
+                                    </div>
+
+                                    <i data-lucide="chevron-right"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        class="quick-action"
+                                        data-open-section="schedules">
+
+                                    <i data-lucide="calendar-plus"></i>
+
+                                    <div>
+                                        <strong>Assign Schedule</strong>
+                                        <span>Manage ferry assignments</span>
+                                    </div>
+
+                                    <i data-lucide="chevron-right"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        class="quick-action"
+                                        data-open-section="announcements">
+
+                                    <i data-lucide="megaphone"></i>
+
+                                    <div>
+                                        <strong>Post Announcement</strong>
+                                        <span>Publish service updates</span>
+                                    </div>
+
+                                    <i data-lucide="chevron-right"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        class="quick-action"
+                                        data-open-section="manifests">
+
+                                    <i data-lucide="clipboard-list"></i>
+
+                                    <div>
+                                        <strong>View Manifests</strong>
+                                        <span>Monitor passenger records</span>
+                                    </div>
+
+                                    <i data-lucide="chevron-right"></i>
+
+                                </button>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <!-- DAILY FERRY OPERATIONS -->
+
+                    <article class="panel operations-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>Today's Ferry Operations</h3>
+
+                                <p>
+                                    Monitor deployments, generated trips and physical passenger occupancy.
+                                </p>
+
+                            </div>
+
+                            <button type="button"
+                                    class="secondary-button"
+                                    data-open-section="ferries">
+
+                                View All Ferries
+                                <i data-lucide="arrow-right"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="table-container">
+
+                            <table class="data-table">
+
+                                <thead>
+
+                                    <tr>
+                                        <th scope="col">Ferry</th>
+                                        <th scope="col">Schedule</th>
+                                        <th scope="col">Direction</th>
+                                        <th scope="col">Capacity</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="ferryOperationsTable">
+
+                                    <tr>
+
+                                        <td colspan="6">
+
+                                            <div class="empty-state">
+
+                                                <i data-lucide="ship"></i>
+
+                                                <h4>
+                                                    No operational data loaded
+                                                </h4>
+
+                                                <p>
+                                                    Daily ferry records
+                                                    will appear here.
+                                                </p>
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </article>
+
+                    <!-- ACTIVITY AND ALERTS -->
+
+                    <div class="bottom-grid">
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+
+                                <div>
+                                    <h3>Recent Activity</h3>
+                                    <p>Recorded events for the selected mode and operational date.</p>
+                                </div>
+
+                                <i data-lucide="history"></i>
+
+                            </div>
+
+                            <div id="recentActivityList"
+                                 class="activity-list">
+
+                                <div class="empty-state">
+
+                                    <i data-lucide="clock"></i>
+
+                                    <p>No activity data loaded.</p>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+
+                                <div>
+                                    <h3>Operational Alerts</h3>
+                                    <p>Detected conditions in today’s operational records.</p>
+                                </div>
+
+                                <i data-lucide="bell-ring"></i>
+
+                            </div>
+
+                            <div id="operationalAlertsList"
+                                 class="alerts-list">
+
+                                <div class="empty-state">
+
+                                    <i data-lucide="bell"></i>
+
+                                    <p>No alert data loaded.</p>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <!-- FERRY MANAGEMENT -->
+
+                <section id="section-ferries"
+                         class="dashboard-section"
+                         hidden>
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h1>Ferry Management</h1>
+                            <p>Manage daily ferry deployments.</p>
+                        </div>
+
+                        <button type="button"
+                                id="createDeploymentButton"
+                                class="primary-button"
+                                disabled>
+
+                            <i data-lucide="plus"></i>
+                            Deploy Ferry
+
+                        </button>
+
+                    </div>
+
+                    <div class="panel module-content" id="ferryManagementContent">
+<div class="statistics-grid ferry-statistics">
+<article class="stat-card"><div class="stat-card-top"><div class="stat-icon blue"><i data-lucide="ship"></i></div></div><p>Registered Ferries</p><h2 id="registeredFerriesCount">—</h2><span class="stat-description">Selected ferry classification</span></article>
+<article class="stat-card"><div class="stat-card-top"><div class="stat-icon green"><i data-lucide="check-circle"></i></div></div><p>Operational Ferries</p><h2 id="operationalFerriesCount">—</h2><span class="stat-description">Operational status</span></article>
+<article class="stat-card"><div class="stat-card-top"><div class="stat-icon orange"><i data-lucide="calendar-clock"></i></div></div><p>Pending Deployments</p><h2 id="pendingDeploymentsCount">—</h2><span class="stat-description">Awaiting confirmation</span></article>
+<article class="stat-card"><div class="stat-card-top"><div class="stat-icon purple"><i data-lucide="anchor"></i></div></div><p>Confirmed Deployments</p><h2 id="confirmedDeploymentsCount">—</h2><span class="stat-description">Selected deployment date</span></article>
+</div>
+<div id="ferryManagementMessage" class="dashboard-message" role="status" aria-live="polite" hidden></div>
+<div class="ferry-management-tabs">
+<button type="button" class="ferry-tab active" data-ferry-tab="inventory" aria-pressed="true"><i data-lucide="ship"></i> Ferry Inventory</button>
+<button type="button" class="ferry-tab" data-ferry-tab="deployments" aria-pressed="false"><i data-lucide="calendar-days"></i> Daily Deployments</button>
+</div>
+<div class="ferry-filter-bar">
+<div class="form-group"><label for="ferryClassificationFilter">Ferry Classification</label><select id="ferryClassificationFilter"><option value="official">Official Ferries</option><option value="development">Development Ferries</option></select></div>
+<div class="form-group" id="deploymentDateFilterGroup" hidden><label for="deploymentDateFilter">Deployment Date</label><input type="date" id="deploymentDateFilter"></div>
+<div class="ferry-filter-actions"><button type="button" class="secondary-button" id="refreshFerryManagementButton" disabled><i data-lucide="refresh-cw"></i> Refresh</button></div>
+</div>
+<div class="operation-banner" id="ferryDevelopmentNotice" hidden><div class="operation-banner-icon"><i data-lucide="flask-conical"></i></div><div class="operation-banner-content"><h3>Development Operations</h3><p>Development ferries and deployments are intended for system testing and demonstration only.</p></div></div>
+<div id="ferryInventoryPanel"><div class="ferry-content-heading"><h3>Registered Ferry Inventory</h3><p>View registered ferries, operational status, and passenger capacity.</p></div><div id="ferryInventoryList" class="ferry-inventory-grid" aria-live="polite"><div class="empty-state"><i data-lucide="ship"></i><h3>Ferry inventory not loaded</h3><p>Ferry information will appear here once retrieved from the system.</p></div></div></div>
+<div id="dailyDeploymentsPanel" hidden><div class="ferry-content-heading"><h3>Daily Ferry Deployments</h3><p>Manage deployment confirmation, withdrawal, and completion.</p></div>
+<div class="operation-banner" id="deploymentOperatingNotice" hidden><div class="operation-banner-icon"><i data-lucide="calendar-days"></i></div><div class="operation-banner-content"><h3 id="deploymentOperatingTitle">Operating Schedule</h3><p id="deploymentOperatingDescription">Deployment date information.</p></div></div>
+<div class="table-container ferry-deployment-table"><table class="data-table"><thead><tr><th>Ferry</th><th>Deployment Date</th><th>Capacity</th><th>Status</th><th>Created At</th><th>Actions</th></tr></thead><tbody id="dailyDeploymentsTableBody"><tr><td colspan="6"><div class="empty-state"><i data-lucide="calendar-days"></i><h3>Deployments not loaded</h3><p>Deployment records will appear here.</p></div></td></tr></tbody></table></div></div>
+</div>
+
+                </section>
+
+                <!-- SCHEDULE MANAGEMENT -->
+
+                <section id="section-schedules"
+                         class="dashboard-section"
+                         hidden>
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h1>Schedule Management</h1>
+                            <p>
+                                Manage fixed schedules and
+                                daily ferry assignments.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="scheduleManagementContent" class="panel module-content">
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<label>Operation mode <select id="smMode"><option value="development">Demo operations</option><option value="official">Official operations</option></select></label>
+<label>Operating date <input type="date" id="smDate"></label>
+<button type="button" class="secondary-button" id="smRefresh">Refresh</button></div>
+<p id="smSummary"></p><p id="smMessage" role="status" aria-live="polite"></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="secondary-button" data-sm-tab="schedules">Fixed schedules</button><button type="button" class="secondary-button" data-sm-tab="assignments">Daily assignments</button><button type="button" class="secondary-button" data-sm-tab="trips">Trips</button></div>
+<div id="smRecords"></div></div>
+</section>
+
+                <!-- LIVE MONITORING -->
+
+                <section id="section-monitoring"
+                         class="dashboard-section"
+                         hidden>
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h1>Live Monitoring</h1>
+                            <p>
+                                Monitor ferry locations,
+                                trip status and occupancy.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="liveMonitoringContent"
+                         class="panel module-content">
+
+                        <div id="fullTrackingMap"
+                             class="full-tracking-map">
+
+                            <div class="empty-state">
+                                <i data-lucide="map"></i>
+                                <h3>Live Ferry Tracking</h3>
+                                <p>Awaiting GPS integration.</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- STATION MANAGEMENT -->
+
+                <section id="section-stations"
+                         class="dashboard-section"
+                         hidden>
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h1>Station Management</h1>
+                            <p>
+                                Monitor ferry stations and
+                                assigned station administrators.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="stationManagementContent" class="panel module-content">
+<div class="ferry-management-tabs"><button type="button" class="secondary-button" id="stTab">Station administrators</button><button type="button" class="secondary-button" id="cgTab">Coast Guard</button></div>
+<div class="ferry-filter-bar"><div class="form-group" id="cgDateGroup" hidden><label for="cgDate">Assignment date (PH)</label><input type="date" id="cgDate"></div><div class="form-group" id="cgModeGroup" hidden><label for="cgMode">Classification</label><select id="cgMode"><option value="official">Official</option><option value="development">Development</option></select></div><button type="button" id="stRefresh" class="secondary-button">Refresh</button></div>
+<p id="stMessage" role="status"></p><div id="stStats" class="statistics-grid"></div><div id="stRecords"></div>
+</div>
+                </section>
+
+                <!-- PASSENGER MANIFESTS -->
+
+                <section id="section-manifests"
+                         class="dashboard-section"
+                         hidden>
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h1>Passenger Manifests</h1>
+                            <p>
+                                View station-specific and
+                                consolidated ferry manifests.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="manifestManagementContent"
+                         class="panel module-content">
+
+                        <div class="ferry-filter-bar pm-controls">
+<label class="form-group">Operation mode<select id="pmMode"><option value="official">Official records</option><option value="development">Development records</option><option value="sample">Demo preview (fictional)</option></select></label>
+<label class="form-group">Trip date<input type="date" id="pmDate"></label>
+<label class="form-group">Ferry trip<select id="pmTrip"></select></label>
+<label class="form-group">Boarding station<select id="pmStation"></select></label>
+<button type="button" class="secondary-button" id="pmRefresh">Refresh</button>
+<button type="button" class="primary-button" id="pmPrint" disabled>Print PRFS preview</button>
+</div><p id="pmMessage" role="status"></p><div id="pmOutput"></div>
+
+                    </div>
+
+                </section>
+
+                <!-- ANNOUNCEMENTS -->
+
+                <section id="section-announcements"
+                         class="dashboard-section"
+                         hidden>
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h1>Announcements</h1>
+                            <p>
+                                Manage passenger advisories
+                                and service announcements.
+                            </p>
+                        </div>
+
+                        <button type="button"
+                                id="createAnnouncementButton"
+                                class="primary-button"
+                                disabled>
+
+                            <i data-lucide="plus"></i>
+                            New Announcement
+
+                        </button>
+
+                    </div>
+
+                    <div id="announcementManagementContent" class="panel module-content">
+<div class="statistics-grid" id="anStats"></div>
+<div class="ferry-filter-bar"><div class="form-group"><label for="anMode">Operations mode</label><select id="anMode"><option value="official">Official announcements</option><option value="development">Development announcements</option></select></div><div class="form-group"><label for="anStatus">Status</label><select id="anStatus"><option value="">All statuses</option><option>draft</option><option>published</option><option>archived</option></select></div><button id="anRefresh" class="secondary-button" type="button">Refresh</button></div>
+<p id="anNotice" class="dashboard-message"></p><p id="anMessage" role="status"></p><div id="anRecords"></div><div class="an-actions"><button id="anPrev" class="secondary-button">Previous</button><span id="anPage"></span><button id="anNext" class="secondary-button">Next</button></div>
+</div>
+<dialog id="anDialog" class="ferry-modal"><form id="anForm"><div class="ferry-modal-header"><div><h2 id="anHeading">Announcement</h2><p id="anScope"></p></div></div><div class="ferry-modal-body">
+<div class="form-group"><label for="anTitle">Title</label><input id="anTitle" maxlength="150" required></div><div class="form-group"><label for="anBody">Message</label><textarea id="anBody" maxlength="5000" required></textarea></div>
+<div class="form-grid"><div class="form-group"><label for="anCategory">Category</label><select id="anCategory"><option value="general">General</option><option value="delay">Delay</option><option value="cancellation">Cancellation</option><option value="schedule_update">Schedule update</option><option value="service_advisory">Service advisory</option></select></div><div class="form-group"><label for="anPriority">Priority</label><select id="anPriority"><option>normal</option><option>important</option><option>urgent</option></select></div></div>
+<div class="form-group"><label for="anDate">Trip date (optional)</label><input type="date" id="anDate"><button type="button" class="secondary-button" id="anTripsLoad">Load trips</button></div><div class="form-group"><label for="anTrip">Associated trip</label><select id="anTrip"><option value="">No trip</option></select></div><div class="form-group"><label for="anStation">Associated station</label><select id="anStation"><option value="">No station</option></select><small>Station options are available from the selected trip or loaded trips.</small></div><p id="anFormMessage" role="alert"></p></div><div class="ferry-modal-footer"><button type="button" id="anClose" class="secondary-button">Cancel</button><button id="anSave" class="primary-button" type="submit">Save</button></div></form></dialog>
+</section>
+
+                <!-- REVIEWS AND COMPLAINTS -->
+
+                <section id="section-feedback"
+                         class="dashboard-section"
+                         hidden>
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h1>Reviews &amp; Complaints</h1>
+                            <p>
+                                Monitor passenger feedback
+                                and resolve service concerns.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="feedbackManagementContent"
+                         class="panel module-content">
+
+                        <div class="empty-state">
+                            <i data-lucide="message-square"></i>
+                            <h3>Passenger Feedback</h3>
+                            <p>Awaiting backend integration.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ACCOUNT MANAGEMENT -->
+
+                <section id="section-accounts"
+                         class="dashboard-section"
+                         hidden>
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h1>Account Management</h1>
+                            <p>
+                                Manage authorized personnel
+                                and staff assignments.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="accountManagementContent"
+                         class="panel module-content">
+
+                        <div class="empty-state">
+                            <i data-lucide="users"></i>
+                            <h3>Staff Accounts</h3>
+                            <p>Awaiting backend integration.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- FOOTER -->
+
+                <footer class="dashboard-footer">
+
+                    <p>
+                        AGOS &copy; 2026 |
+                        Pasig River Ferry Service
+                    </p>
+
+                    <span>Central Station Administration</span>
+
+                </footer>
+
+            <dialog id="createDeploymentModal" class="ferry-modal" aria-labelledby="createDeploymentTitle">
+<div class="ferry-modal-header"><div><h2 id="createDeploymentTitle">Create Daily Deployment</h2><p>Select a ferry for daily operations.</p></div><button type="button" class="icon-button" data-close-ferry-modal="createDeploymentModal" aria-label="Close dialog"><i data-lucide="x"></i></button></div>
+<form id="createDeploymentForm"><div class="ferry-modal-body"><div class="form-group"><label for="deploymentFerrySelect">Select Ferry</label><select id="deploymentFerrySelect" required><option value="">Select an operational ferry</option></select></div>
+<div class="form-group"><label for="newDeploymentDate">Deployment Date</label><input type="date" id="newDeploymentDate" required></div>
+<div id="deploymentFerryPreview" class="ferry-capacity-preview" hidden></div>
+<div class="form-group"><label for="deploymentNotes">Deployment Notes (Optional)</label><textarea id="deploymentNotes" maxlength="1000" placeholder="Enter additional deployment information..."></textarea></div>
+<div class="operation-banner"><div class="operation-banner-content"><h3>Confirmation Required</h3><p>Creating a deployment does not automatically assign schedules, generate trips, or open passenger reservations.</p></div></div><p id="createDeploymentError" class="ferry-form-error" role="alert" hidden></p></div>
+<div class="ferry-modal-footer"><button type="button" class="secondary-button" data-close-ferry-modal="createDeploymentModal">Cancel</button><button type="submit" class="primary-button" id="submitDeploymentButton"><i data-lucide="plus"></i> Create Deployment</button></div></form></dialog>
+<dialog id="deploymentActionModal" class="ferry-modal" aria-labelledby="deploymentActionTitle">
+<div class="ferry-modal-header"><div><h2 id="deploymentActionTitle">Deployment Action</h2><p id="deploymentActionDescription">Review the deployment before continuing.</p></div><button type="button" class="icon-button" data-close-ferry-modal="deploymentActionModal" aria-label="Close dialog"><i data-lucide="x"></i></button></div>
+<form id="deploymentActionForm"><div class="ferry-modal-body"><div id="deploymentActionSummary"></div><div class="form-group" id="withdrawalReasonGroup" hidden><label for="deploymentWithdrawalReason">Reason for Withdrawal</label><textarea id="deploymentWithdrawalReason" maxlength="1000" placeholder="Enter the reason for withdrawing this deployment..."></textarea></div><div id="deploymentEligibilityContent" aria-live="polite" hidden></div><p id="deploymentActionError" class="ferry-form-error" role="alert" hidden></p></div>
+<div class="ferry-modal-footer"><button type="button" class="secondary-button" data-close-ferry-modal="deploymentActionModal">Cancel</button><button type="submit" class="primary-button" id="submitDeploymentActionButton" disabled>Confirm Action</button></div></form></dialog>
+<dialog id="deploymentDetailsModal" class="ferry-modal" aria-labelledby="deploymentDetailsTitle">
+<div class="ferry-modal-header"><div><h2 id="deploymentDetailsTitle">Deployment Details</h2><p>View deployment information and audit history.</p></div><button type="button" class="icon-button" data-close-ferry-modal="deploymentDetailsModal" aria-label="Close dialog"><i data-lucide="x"></i></button></div>
+<div class="ferry-modal-body" id="deploymentDetailsContent"></div>
+<div class="ferry-modal-footer"><button type="button" class="secondary-button" data-close-ferry-modal="deploymentDetailsModal">Close</button></div></dialog>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+
+    <div id="toastContainer"
+         class="toast-container"
+         aria-live="polite">
+    </div>
+
+</body>
+</html>

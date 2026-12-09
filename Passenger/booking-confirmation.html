@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Confirmation | AGOS</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/booking-confirmation.css">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+</head>
+
+<body>
+
+    <main class="booking-page" data-protected hidden>
+
+        <!-- Page Header -->
+        <header class="booking-header">
+
+            <a href="schedules.html"
+                class="back-button"
+                aria-label="Back to schedules">
+
+                <i data-lucide="arrow-left"></i>
+
+            </a>
+
+            <div class="header-content">
+                <h1>Booking Confirmation</h1>
+                <p>Review your reservation details</p>
+            </div>
+
+        </header>
+
+        <div class="booking-container">
+
+            <!-- Status Message -->
+            <div id="bookingMessage"
+                class="booking-message"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+            <!-- Loading State -->
+            <div id="bookingLoading"
+                class="booking-loading">
+
+                <i data-lucide="loader-circle"></i>
+                <p>Loading booking details...</p>
+
+            </div>
+
+            <!-- Booking Content -->
+            <div id="bookingContent" hidden>
+
+                <!-- Trip Details -->
+                <section class="booking-card trip-card">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="ship"></i>
+                        <h2>Trip Details</h2>
+
+                    </div>
+
+                    <h3 id="bookingRoute">—</h3>
+
+                    <div class="booking-date">
+
+                        <i data-lucide="calendar-days"></i>
+                        <span id="bookingDate">—</span>
+
+                    </div>
+
+                    <div class="journey-timeline">
+
+                        <div class="journey-point">
+
+                            <span class="journey-label">
+                                Departure
+                            </span>
+
+                            <strong id="departureTime">
+                                —
+                            </strong>
+
+                            <span id="boardingStation">
+                                —
+                            </span>
+
+                        </div>
+
+                        <div class="journey-direction">
+                            <i data-lucide="arrow-right"></i>
+                        </div>
+
+                        <div class="journey-point destination">
+
+                            <span class="journey-label">
+                                Arrival
+                            </span>
+
+                            <strong id="arrivalTime">
+                                —
+                            </strong>
+
+                            <span id="destinationStation">
+                                —
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="booking-divider"></div>
+
+                    <div class="detail-row">
+                        <span>Ferry</span>
+                        <strong id="bookingFerry">—</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Travel duration</span>
+                        <strong id="bookingDuration">—</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Passengers</span>
+                        <strong>1 passenger</strong>
+                    </div>
+
+                    <div class="detail-row">
+
+                        <span>Available slots</span>
+
+                        <strong id="bookingAvailability"
+                            class="availability-text"
+                            aria-live="polite">
+                            Checking...
+                        </strong>
+
+                    </div>
+
+                </section>
+
+                <!-- Passenger Information -->
+                <section class="booking-card passenger-card">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="user-round"></i>
+                        <h2>Passenger Information</h2>
+
+                    </div>
+
+                    <div class="passenger-details">
+
+                        <div class="information-field">
+                            <span>Full name</span>
+                            <strong id="passengerName">—</strong>
+                        </div>
+
+                        <div class="information-field">
+                            <span>Address</span>
+                            <strong id="passengerAddress">—</strong>
+                        </div>
+
+                        <div class="information-field">
+                            <span>Contact number</span>
+                            <strong id="passengerMobile">—</strong>
+                        </div>
+
+                        <div class="information-field">
+                            <span>Profession</span>
+                            <strong id="passengerProfession">—</strong>
+                        </div>
+
+                        <div class="information-field">
+                            <span>Gender</span>
+                            <strong id="passengerGender">—</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="signature-status"
+                        id="signatureStatus">
+
+                        <i data-lucide="signature"></i>
+
+                        <span id="signatureStatusText">
+                            Checking electronic signature...
+                        </span>
+
+                    </div>
+
+                </section>
+
+                <!-- Check-in Deadline -->
+                <section class="deadline-card">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="clock"></i>
+                        <h2>Check-in Deadline</h2>
+
+                    </div>
+
+                    <strong id="bookingDeadline"
+                        class="deadline-time">
+                        —
+                    </strong>
+
+                    <p>
+                        Present your QR e-ticket at
+                        <strong id="deadlineStation">
+                            your boarding station
+                        </strong>
+                        before the check-in deadline.
+                    </p>
+
+                    <p>
+                        Unchecked reservations will automatically
+                        expire, and their slots will be released
+                        for walk-in passengers.
+                    </p>
+
+                </section>
+
+                <!-- Important Reminders -->
+                <section class="booking-card reminder-card">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="info"></i>
+                        <h2>Important Reminders</h2>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            Only one reservation per passenger
+                            account is allowed for each ferry trip.
+                        </li>
+
+                        <li>
+                            Your reservation is valid only for
+                            your selected trip and journey.
+                        </li>
+
+                        <li>
+                            Present your QR e-ticket at your
+                            designated boarding station.
+                        </li>
+
+                        <li>
+                            Ferry schedules may change due to
+                            operational conditions.
+                        </li>
+
+                        <li>
+                            Availability is subject to final
+                            verification upon confirmation.
+                        </li>
+
+                    </ul>
+
+                </section>
+
+                <!-- Booking Agreement -->
+                <section class="agreement-section">
+
+                    <label class="agreement-label"
+                        for="bookingAgreement">
+
+                        <input
+                            type="checkbox"
+                            id="bookingAgreement"
+                            disabled>
+
+                        <span>
+                            I have reviewed my booking details
+                            and understand the check-in policy.
+                        </span>
+
+                    </label>
+
+                </section>
+
+                <!-- Booking Actions -->
+                <div class="booking-actions">
+
+                    <button
+                        type="button"
+                        id="confirmBookingButton"
+                        class="confirm-booking-button"
+                        disabled>
+
+                        <i data-lucide="ticket-check"></i>
+
+                        <span>Confirm Reservation</span>
+
+                    </button>
+
+                    <a href="schedules.html"
+                        class="cancel-booking-button">
+
+                        Back to Schedules
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Invalid Booking State -->
+            <section id="bookingError"
+                class="booking-error"
+                hidden>
+
+                <i data-lucide="circle-alert"></i>
+
+                <h2>Booking Unavailable</h2>
+
+                <p id="bookingErrorMessage">
+                    Please select a valid ferry trip.
+                </p>
+
+                <a href="schedules.html"
+                    class="return-button">
+
+                    Return to Schedules
+
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Supabase Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- AGOS Supabase Configuration -->
+    <script src="../js/supabase.js"></script>
+
+    <!-- Authentication Guard -->
+    <script src="../js/auth-guard.js"></script>
+
+    <!-- Booking Confirmation Module -->
+    <script src="../js/booking-confirmation.js"></script>
+
+    <!-- Initialize Icons -->
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+
+</body>
+
+</html>

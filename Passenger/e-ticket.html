@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>My E-Ticket | AGOS</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/e-ticket.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+            defer></script>
+</head>
+
+<body>
+
+    <main class="ticket-page" data-protected hidden>
+
+        <!-- PAGE HEADER -->
+        <header class="ticket-header">
+
+            <a href="dashboard.html"
+               class="back-button"
+               aria-label="Back to dashboard">
+
+                <i data-lucide="arrow-left"></i>
+
+            </a>
+
+            <div class="header-title">
+                <h1>My E-Ticket</h1>
+                <p>Pasig River Ferry Service</p>
+            </div>
+
+            <div class="header-icon">
+                <i data-lucide="ticket"></i>
+            </div>
+
+        </header>
+
+        <div class="ticket-container">
+
+            <!-- STATUS MESSAGE -->
+            <div id="ticketMessage"
+                 class="ticket-message"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+            <!-- LOADING STATE -->
+            <section id="ticketLoading"
+                     class="ticket-loading">
+
+                <div class="loading-spinner"></div>
+
+                <h2>Loading your e-ticket</h2>
+
+                <p>Please wait while we verify your reservation.</p>
+
+            </section>
+
+            <!-- ERROR STATE -->
+            <section id="ticketError"
+                     class="ticket-error"
+                     hidden>
+
+                <div class="error-icon">
+                    <i data-lucide="circle-alert"></i>
+                </div>
+
+                <h2>Unable to load ticket</h2>
+
+                <p id="ticketErrorMessage">
+                    Your ticket could not be retrieved.
+                </p>
+
+                <button id="retryTicketButton"
+                        class="primary-button"
+                        type="button">
+
+                    <i data-lucide="refresh-cw"></i>
+                    Try Again
+
+                </button>
+
+                <a href="dashboard.html"
+                   class="secondary-button">
+
+                    Back to Dashboard
+
+                </a>
+
+            </section>
+
+            <!-- MAIN E-TICKET CONTENT -->
+            <section id="ticketContent" hidden>
+
+                <article class="e-ticket">
+
+                    <!-- BLUE TICKET HEADER -->
+                    <div class="e-ticket-header">
+
+                        <div class="ticket-brand">
+
+                            <div class="brand-identity">
+
+                                <i data-lucide="ship"></i>
+
+                                <span>AGOS</span>
+
+                            </div>
+
+                            <span class="ticket-type">
+                                ONLINE RESERVATION
+                            </span>
+
+                        </div>
+
+                        <div class="ticket-route">
+
+                            <div class="route-station">
+
+                                <span class="route-label">
+                                    Departure
+                                </span>
+
+                                <h2 id="ticketDepartureTime">
+                                    —
+                                </h2>
+
+                                <p id="ticketOrigin">
+                                    —
+                                </p>
+
+                            </div>
+
+                            <div class="route-arrow">
+                                <i data-lucide="arrow-right"></i>
+                            </div>
+
+                            <div class="route-station destination">
+
+                                <span class="route-label">
+                                    Arrival
+                                </span>
+
+                                <h2 id="ticketArrivalTime">
+                                    —
+                                </h2>
+
+                                <p id="ticketDestination">
+                                    —
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TICKET INFORMATION -->
+                    <div class="e-ticket-body">
+
+                        <!-- RESERVATION STATUS -->
+                        <div class="ticket-status-row">
+
+                            <span>Ticket Status</span>
+
+                            <span id="ticketStatus"
+                                  class="ticket-status">
+
+                                Verifying
+
+                            </span>
+
+                        </div>
+
+                        <!-- PASSENGER AND TRIP DETAILS -->
+                        <div class="ticket-details-grid">
+
+                            <div class="ticket-detail">
+
+                                <span class="detail-label">
+                                    Passenger
+                                </span>
+
+                                <strong id="ticketPassenger">
+                                    —
+                                </strong>
+
+                            </div>
+
+                            <div class="ticket-detail">
+
+                                <span class="detail-label">
+                                    Travel Date
+                                </span>
+
+                                <strong id="ticketDate">
+                                    —
+                                </strong>
+
+                            </div>
+
+                            <div class="ticket-detail">
+
+                                <span class="detail-label">
+                                    Ferry
+                                </span>
+
+                                <strong id="ticketFerry">
+                                    —
+                                </strong>
+
+                            </div>
+
+                            <div class="ticket-detail">
+
+                                <span class="detail-label">
+                                    Passengers
+                                </span>
+
+                                <strong>1 Passenger</strong>
+
+                            </div>
+
+                            <div class="ticket-detail">
+
+                                <span class="detail-label">
+                                    Travel Duration
+                                </span>
+
+                                <strong id="ticketDuration">
+                                    —
+                                </strong>
+
+                            </div>
+
+                            <div class="ticket-detail">
+
+                                <span class="detail-label">
+                                    Reservation Date
+                                </span>
+
+                                <strong id="ticketConfirmedAt">
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <!-- TICKET PERFORATION -->
+                        <div class="ticket-perforation"
+                             aria-hidden="true">
+                        </div>
+
+                        <!-- QR CODE SECTION -->
+                        <section class="qr-section">
+
+                            <h2>Boarding QR Code</h2>
+
+                            <!-- ACTIVE QR CODE -->
+                            <div id="qrCodeWrapper"
+                                 class="qr-code-wrapper"
+                                 hidden>
+
+                                <div id="ticketQRCode"
+                                     class="qr-code"
+                                     role="img"
+                                     aria-label="Reservation QR code">
+                                </div>
+
+                            </div>
+
+                            <!-- UNAVAILABLE QR CODE -->
+                            <div id="qrUnavailable"
+                                 class="qr-unavailable">
+
+                                <i data-lucide="qr-code"></i>
+
+                                <h3 id="qrUnavailableTitle">
+                                    QR Code Unavailable
+                                </h3>
+
+                                <p id="qrUnavailableMessage">
+                                    Your QR code is being verified.
+                                </p>
+
+                            </div>
+
+                            <!-- TICKET REFERENCE -->
+                            <span class="ticket-reference-label">
+                                Ticket Reference
+                            </span>
+
+                            <strong id="ticketNumber"
+                                    class="ticket-number">
+
+                                —
+
+                            </strong>
+
+                            <p id="qrInstruction"
+                               class="qr-instruction">
+
+                                Present your valid QR code to the
+                                station administrator when required.
+
+                            </p>
+
+                        </section>
+
+                        <!-- CHECK-IN DEADLINE -->
+                        <section id="checkInReminder"
+                                 class="check-in-reminder">
+
+                            <div class="reminder-heading">
+
+                                <i data-lucide="clock"></i>
+
+                                <h3 id="checkInReminderTitle">
+                                    Check-in Deadline
+                                </h3>
+
+                            </div>
+
+                            <strong id="ticketDeadline"
+                                    class="deadline-time">
+
+                                —
+
+                            </strong>
+
+                            <p id="checkInReminderMessage">
+
+                                Check in at your boarding station
+                                before the indicated deadline.
+
+                            </p>
+
+                            <!-- COUNTDOWN -->
+                            <div id="countdownWrapper"
+                                 class="countdown-wrapper"
+                                 hidden>
+
+                                <span>Time remaining to check in</span>
+
+                                <strong id="ticketCountdown"
+                                        class="ticket-countdown">
+
+                                    --:--:--
+
+                                </strong>
+
+                            </div>
+
+                        </section>
+
+                        <!-- TICKET STATUS INFORMATION -->
+                        <section id="ticketStatusNotice"
+                                 class="ticket-status-notice"
+                                 hidden>
+
+                            <i data-lucide="info"></i>
+
+                            <p id="ticketStatusNoticeText"></p>
+
+                        </section>
+
+                    </div>
+
+                    <!-- TICKET FOOTER -->
+                    <footer class="e-ticket-footer">
+
+                        <i data-lucide="shield-check"></i>
+
+                        <span>
+                            AGOS Digital Ferry Ticket
+                        </span>
+
+                    </footer>
+
+                </article>
+
+                <!-- PASSENGER REMINDERS -->
+                <section class="passenger-reminders">
+
+                    <h2>
+                        <i data-lucide="info"></i>
+                        Passenger Reminders
+                    </h2>
+
+                    <ul>
+
+                        <li>
+                            Check in before the indicated deadline.
+                        </li>
+
+                        <li>
+                            Present your QR code to the authorized
+                            station administrator.
+                        </li>
+
+                        <li>
+                            Keep your e-ticket accessible throughout
+                            your ferry journey.
+                        </li>
+
+                        <li>
+                            Do not share your QR code with
+                            other passengers.
+                        </li>
+
+                        <li>
+                            Unchecked reservations will expire
+                            at the check-in cutoff.
+                        </li>
+
+                    </ul>
+
+                </section>
+
+                <!-- PAGE ACTIONS -->
+                <div class="ticket-actions">
+
+                    <button id="refreshTicketButton"
+                            class="secondary-button"
+                            type="button">
+
+                        <i data-lucide="refresh-cw"></i>
+                        Refresh Ticket
+
+                    </button>
+
+                    <a href="dashboard.html"
+                       class="primary-button">
+
+                        <i data-lucide="house"></i>
+                        Back to Dashboard
+
+                    </a>
+
+                </div>
+
+                <p id="ticketLastUpdated"
+                   class="ticket-last-updated">
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../js/supabase.js"></script>
+
+    <!-- PASSENGER AUTHENTICATION GUARD -->
+    <script src="../js/auth-guard.js"></script>
+
+    <!-- QR CODE GENERATOR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- E-TICKET MODULE -->
+    <script src="../js/e-ticket.js"></script>
+
+</body>
+</html>

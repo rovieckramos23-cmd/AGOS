@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Live Tracking | AGOS</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="../assets/logos/agos-logo.png">
+
+    <!-- AGOS Styles -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/tracking.css">
+
+    <!-- Leaflet Map -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="tracking-page">
+
+    <div class="tracking-layout" data-protected hidden>
+
+        <!-- ============================== -->
+        <!-- DESKTOP SIDEBAR -->
+        <!-- ============================== -->
+
+        <aside class="tracking-sidebar">
+
+            <div class="sidebar-brand">
+
+                <img src="../assets/logos/agos-logo.png"
+                     alt="AGOS">
+
+                <p>Pasig River Ferry Service</p>
+
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="dashboard.html">
+                    <i data-lucide="house"></i>
+                    <span>Home</span>
+                </a>
+
+                <a href="schedules.html">
+    <i data-lucide="calendar-days"></i>
+    <span>Schedules</span>
+</a>
+
+                <a href="tracking.html" class="active"
+                   aria-current="page">
+                    <i data-lucide="map-pin"></i>
+                    <span>Live Tracking</span>
+                </a>
+
+                <a href="announcements.html">
+                    <i data-lucide="bell"></i>
+                    <span>Announcements</span>
+                </a>
+
+                <a href="bookings.html">
+                    <i data-lucide="ticket"></i>
+                    <span>My Booking</span>
+                </a>
+
+                <a href="account.html">
+                    <i data-lucide="user-round"></i>
+                    <span>Account</span>
+                </a>
+
+            </nav>
+
+            <button class="sidebar-logout"
+                    type="button"
+                    data-logout>
+
+                <i data-lucide="log-out"></i>
+                <span>Log Out</span>
+
+            </button>
+
+        </aside>
+
+
+        <!-- ============================== -->
+        <!-- MAIN CONTENT -->
+        <!-- ============================== -->
+
+        <main class="tracking-main">
+
+            <!-- HEADER -->
+
+            <header class="tracking-header">
+
+                <div class="tracking-header-left">
+
+                    <a href="dashboard.html"
+                       class="tracking-back"
+                       aria-label="Back to dashboard">
+
+                        <i data-lucide="arrow-left"></i>
+
+                    </a>
+
+                    <div class="tracking-heading">
+
+                        <h1>Live Tracking</h1>
+
+                        <p id="trackingRoute">
+                            Pasig River Ferry Service
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button class="tracking-refresh"
+                        id="refreshTrackingButton"
+                        type="button"
+                        aria-label="Refresh ferry location"
+                        disabled>
+
+                    <i data-lucide="refresh-cw"></i>
+
+                </button>
+
+            </header>
+
+
+            <div class="tracking-content">
+
+                <!-- FERRY SELECTOR -->
+
+                <section class="ferry-selector">
+
+                    <label for="ferrySelect">
+                        Select Ferry
+                    </label>
+
+                    <div class="ferry-select-wrapper">
+
+                        <i data-lucide="ship"></i>
+
+                        <select id="ferrySelect" disabled>
+
+                            <option value="">
+                                No active ferry selected
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STATUS MESSAGE -->
+
+                <p id="trackingMessage"
+                   class="tracking-message"
+                   role="status"
+                   aria-live="polite"></p>
+
+
+                <!-- ============================== -->
+                <!-- INTERACTIVE MAP -->
+                <!-- ============================== -->
+
+                <section class="tracking-map-section"
+                         aria-label="Live ferry map">
+
+                    <div id="ferryMap"
+                         class="ferry-map">
+
+                    </div>
+
+                    <div class="map-label">
+
+                        <span class="map-live-dot"></span>
+
+                        PASIG RIVER · LIVE POSITION
+
+                    </div>
+
+                    <!-- MAP CONTROLS -->
+
+                    <div class="map-controls">
+
+                        <button id="locateFerryButton"
+                                type="button"
+                                aria-label="Locate ferry"
+                                disabled>
+
+                            <i data-lucide="locate-fixed"></i>
+
+                        </button>
+
+                        <button id="resetMapButton"
+                                type="button"
+                                aria-label="Reset map view"
+                                disabled>
+
+                            <i data-lucide="refresh-cw"></i>
+
+                        </button>
+
+                    </div>
+
+                    <!-- MAP LOADING / EMPTY STATE -->
+
+                    <div id="mapEmptyState"
+                         class="map-empty-state">
+
+                        <i data-lucide="map-pin"></i>
+
+                        <h3>Live Ferry Location</h3>
+
+                        <p>
+                            Waiting for available ferry information.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ============================== -->
+                <!-- FERRY INFORMATION CARD -->
+                <!-- ============================== -->
+
+                <section class="ferry-info-card">
+
+                    <div class="ferry-info-header">
+
+                        <div>
+
+                            <h2 id="trackingFerryName">
+                                No Ferry Selected
+                            </h2>
+
+                            <p id="trackingFerryDescription">
+                                Select an active ferry to begin tracking.
+                            </p>
+
+                        </div>
+
+                        <span id="trackingTripStatus"
+                              class="trip-status-badge">
+
+                            Unavailable
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- ETA AND SPEED -->
+
+                    <div class="ferry-metrics">
+
+                        <div class="ferry-metric">
+
+                            <div class="metric-icon">
+
+                                <i data-lucide="clock"></i>
+
+                            </div>
+
+                            <div class="metric-details">
+
+                                <span>ETA</span>
+
+                                <strong id="trackingEta">
+                                    Unavailable
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="ferry-metric">
+
+                            <div class="metric-icon">
+
+                                <i data-lucide="ship"></i>
+
+                            </div>
+
+                            <div class="metric-details">
+
+                                <span>SPEED</span>
+
+                                <strong id="trackingSpeed">
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ORIGIN AND DESTINATION -->
+
+                    <div class="ferry-journey">
+
+                        <div class="journey-location">
+
+                            <span>ORIGIN</span>
+
+                            <strong id="trackingOrigin">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="journey-location">
+
+                            <span>DESTINATION</span>
+
+                            <strong id="trackingDestination">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ============================== -->
+                <!-- GPS SIGNAL INFORMATION -->
+                <!-- ============================== -->
+
+                <section class="tracking-signal-card">
+
+                    <div class="signal-header">
+
+                        <div class="signal-title">
+
+                            <i data-lucide="satellite"></i>
+
+                            <span>GPS Signal</span>
+
+                        </div>
+
+                        <span id="trackingSignalStatus"
+                              class="signal-status-badge">
+
+                            Standby
+
+                        </span>
+
+                    </div>
+
+                    <div class="signal-update">
+
+                        <span>Last updated</span>
+
+                        <strong id="trackingLastUpdate">
+                            —
+                        </strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PASSENGER NOTICE -->
+
+                <div class="tracking-notice">
+
+                    <i data-lucide="radio"></i>
+
+                    <p id="trackingNotice">
+
+                        Ferry locations and arrival times may
+                        change depending on river conditions
+                        and GPS availability.
+
+                    </p>
+
+                </div>
+
+
+                <!-- BOARDING TICKET BUTTON -->
+
+                <button id="viewBoardingTicketButton"
+                        class="boarding-ticket-button"
+                        type="button"
+                        disabled>
+
+                    <span>View My Boarding Ticket</span>
+
+                    <i data-lucide="ticket"></i>
+
+                </button>
+
+            </div>
+
+        </main>
+
+
+        <!-- ============================== -->
+        <!-- MOBILE BOTTOM NAVIGATION -->
+        <!-- ============================== -->
+
+        <nav class="tracking-bottom-nav"
+             aria-label="Passenger navigation">
+
+            <a href="dashboard.html">
+
+                <i data-lucide="house"></i>
+                <span>Home</span>
+
+            </a>
+
+            <a href="schedules.html">
+
+    <i data-lucide="calendar-days"></i>
+    <span>Schedules</span>
+
+</a>
+
+            <a href="announcements.html">
+
+                <i data-lucide="bell"></i>
+                <span>Announcement</span>
+
+            </a>
+
+            <a href="bookings.html">
+
+                <i data-lucide="ticket"></i>
+                <span>My Booking</span>
+
+            </a>
+
+            <a href="account.html">
+
+                <i data-lucide="user-round"></i>
+                <span>Account</span>
+
+            </a>
+
+        </nav>
+
+    </div>
+
+
+    <!-- ============================== -->
+    <!-- JAVASCRIPT LIBRARIES -->
+    <!-- ============================== -->
+
+    <!-- Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+
+    <!-- AGOS Authentication -->
+<script src="../js/supabase.js"></script>
+
+<script src="../js/auth-guard.js"></script>
+
+<!-- Passenger Live Tracking -->
+<script src="../js/tracking.js"></script>
+
+<script src="../js/logout.js"></script>
+
+    <!-- Initialize Icons -->
+    <script>
+        if (typeof lucide !== "undefined") {
+            lucide.createIcons();
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1186 @@
+
+/* ========================================
+   AGOS - PASSENGER LIVE TRACKING
+======================================== */
+
+.tracking-page {
+    margin: 0;
+    background: #F1F5F8;
+    color: #102D46;
+    min-height: 100vh;
+}
+
+.tracking-layout {
+    min-height: 100vh;
+}
+
+.tracking-page button,
+.tracking-page select {
+    font-family: inherit;
+}
+
+.tracking-page button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.tracking-page button,
+.tracking-page a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* ========================================
+   DESKTOP SIDEBAR
+======================================== */
+
+.tracking-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 250px;
+    background: #FFFFFF;
+    border-right: 1px solid #D5E0EB;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 20px;
+    z-index: 1100;
+}
+
+.sidebar-brand {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.sidebar-brand img {
+    width: 135px;
+    height: auto;
+    object-fit: contain;
+}
+
+.sidebar-brand p {
+    font-size: 11px;
+    color: #71859A;
+    margin-top: 10px;
+}
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-navigation a,
+.sidebar-navigation button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #71859A;
+    text-decoration: none;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.sidebar-navigation svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar-navigation a:hover {
+    background: #F1F5F8;
+}
+
+.sidebar-navigation .active {
+    background: #E7F0FA;
+    color: #095BA8;
+    font-weight: 600;
+}
+
+.sidebar-logout {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 10px;
+    background: #FEF2F2;
+    color: #DC2626;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sidebar-logout:hover {
+    background: #FEE2E2;
+}
+
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.tracking-main {
+    margin-left: 250px;
+    min-height: 100vh;
+}
+
+.tracking-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E4EBF2;
+    padding: 22px 32px;
+}
+
+.tracking-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.tracking-back,
+.tracking-refresh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #F1F5F8;
+    border: none;
+    border-radius: 10px;
+    color: #095BA8;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.tracking-back:hover,
+.tracking-refresh:not(:disabled):hover {
+    background: #E7F0FA;
+}
+
+.tracking-back svg,
+.tracking-refresh svg {
+    width: 21px;
+    height: 21px;
+}
+
+.tracking-heading h1 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 700;
+    color: #102D46;
+}
+
+.tracking-heading p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: #71859A;
+}
+
+.tracking-content {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 32px 40px;
+}
+
+
+/* ========================================
+   FERRY SELECTOR
+======================================== */
+
+.ferry-selector {
+    margin-bottom: 18px;
+}
+
+.ferry-selector label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #71859A;
+}
+
+.ferry-select-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    border: 1px solid #D5E0EB;
+    border-radius: 10px;
+    padding: 0 15px;
+    min-height: 50px;
+}
+
+.ferry-select-wrapper > svg {
+    width: 21px;
+    height: 21px;
+    color: #095BA8;
+    flex-shrink: 0;
+}
+
+.ferry-select-wrapper select {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 14px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #102D46;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.ferry-select-wrapper select:disabled {
+    color: #71859A;
+    cursor: not-allowed;
+}
+
+.ferry-select-wrapper:focus-within {
+    border-color: #438FE5;
+    box-shadow: 0 0 0 3px #E7F0FA;
+}
+
+
+/* ========================================
+   STATUS MESSAGES
+======================================== */
+
+.tracking-message:empty {
+    display: none;
+}
+
+.tracking-message {
+    padding: 12px 15px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background: #E7F0FA;
+    color: #095BA8;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.tracking-message.error {
+    background: #FEF2F2;
+    color: #DC2626;
+}
+
+.tracking-message.success {
+    background: #F0FDF4;
+    color: #15803D;
+}
+
+.tracking-message.warning {
+    background: #FFFBEB;
+    color: #92400E;
+}
+
+
+/* ========================================
+   INTERACTIVE MAP
+======================================== */
+
+.tracking-map-section {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 420px;
+    background: #E7EEE5;
+    border: 1px solid #D5E0EB;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.ferry-map {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #E7EEE5;
+    z-index: 1;
+}
+
+.map-label {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 9px 11px;
+    border-radius: 6px;
+    color: #71859A;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    pointer-events: none;
+}
+
+.map-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #94A3B8;
+}
+
+.map-live-dot.active {
+    background: #16A34A;
+}
+
+.map-controls {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.map-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    border: 1px solid #E4EBF2;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #095BA8;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(16, 45, 70, 0.06);
+}
+
+.map-controls button:not(:disabled):hover {
+    background: #E7F0FA;
+}
+
+.map-controls svg {
+    width: 19px;
+    height: 19px;
+}
+
+.map-empty-state {
+    position: absolute;
+    inset: 0;
+    z-index: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 25px;
+    text-align: center;
+    background: rgba(231, 238, 229, 0.92);
+    pointer-events: none;
+}
+
+.map-empty-state > svg {
+    width: 42px;
+    height: 42px;
+    color: #095BA8;
+    margin-bottom: 14px;
+}
+
+.map-empty-state h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.map-empty-state p {
+    max-width: 240px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #71859A;
+}
+
+
+/* ========================================
+   LEAFLET MAP ELEMENTS
+======================================== */
+
+.leaflet-container {
+    font-family: inherit;
+}
+
+.leaflet-control-attribution {
+    font-size: 9px !important;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 12px;
+}
+
+.leaflet-popup-content {
+    font-family: inherit;
+    color: #102D46;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ferry-marker-icon {
+    background: transparent;
+    border: none;
+}
+
+.ferry-marker {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+    background: #095BA8;
+    color: #FFFFFF;
+    box-shadow: 0 3px 12px rgba(9, 91, 168, 0.35);
+}
+
+.ferry-marker svg {
+    width: 22px;
+    height: 22px;
+}
+
+.ferry-marker.stale {
+    background: #D97706;
+}
+
+.ferry-marker.lost {
+    background: #71859A;
+}
+
+.station-marker {
+    width: 12px;
+    height: 12px;
+    border: 3px solid #095BA8;
+    border-radius: 50%;
+    background: #FFFFFF;
+}
+
+.station-tooltip {
+    border: none;
+    border-radius: 5px;
+    color: #102D46;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 5px 8px;
+}
+
+
+/* ========================================
+   FERRY INFORMATION CARD
+======================================== */
+
+.ferry-info-card {
+    position: relative;
+    background: #FFFFFF;
+    border: 2px solid #438FE5;
+    border-radius: 14px;
+    margin-top: 18px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(16, 45, 70, 0.04);
+}
+
+.ferry-info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #D5E0EB;
+}
+
+.ferry-info-header > div {
+    min-width: 0;
+}
+
+.ferry-info-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #102D46;
+    overflow-wrap: anywhere;
+}
+
+.ferry-info-header p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #71859A;
+}
+
+
+/* ========================================
+   TRIP STATUS BADGES
+======================================== */
+
+.trip-status-badge,
+.signal-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 6px 11px;
+    border-radius: 30px;
+    background: #E7EDF3;
+    color: #71859A;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.trip-status-badge.in-transit {
+    background: #DCEBFC;
+    color: #095BA8;
+}
+
+.trip-status-badge.boarding {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.trip-status-badge.delayed {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.trip-status-badge.completed {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.trip-status-badge.cancelled {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+
+/* ========================================
+   ETA AND SPEED
+======================================== */
+
+.ferry-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid #D5E0EB;
+}
+
+.ferry-metric {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.metric-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #E7F0FA;
+    border-radius: 11px;
+    color: #095BA8;
+}
+
+.metric-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.metric-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.metric-details span {
+    font-size: 10px;
+    color: #71859A;
+    font-weight: 500;
+}
+
+.metric-details strong {
+    font-size: 17px;
+    font-weight: 700;
+    color: #102D46;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   ORIGIN AND DESTINATION
+======================================== */
+
+.ferry-journey {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding-top: 18px;
+}
+
+.journey-location {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+}
+
+.journey-location span {
+    font-size: 10px;
+    font-weight: 500;
+    color: #71859A;
+}
+
+.journey-location strong {
+    font-size: 17px;
+    font-weight: 700;
+    color: #102D46;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   GPS SIGNAL CARD
+======================================== */
+
+.tracking-signal-card {
+    margin-top: 16px;
+    background: #FFFFFF;
+    border: 1px solid #D5E0EB;
+    border-radius: 12px;
+    padding: 16px 18px;
+}
+
+.signal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.signal-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.signal-title svg {
+    width: 20px;
+    height: 20px;
+    color: #095BA8;
+}
+
+.signal-status-badge.live,
+.signal-status-badge.active {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.signal-status-badge.stale {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.signal-status-badge.lost,
+.signal-status-badge.error {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+.signal-update {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+    margin-top: 14px;
+    border-top: 1px solid #E4EBF2;
+    font-size: 12px;
+}
+
+.signal-update span {
+    color: #71859A;
+}
+
+.signal-update strong {
+    color: #102D46;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   PASSENGER NOTICE
+======================================== */
+
+.tracking-notice {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 12px;
+    color: #71859A;
+}
+
+.tracking-notice svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.tracking-notice p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   BOARDING TICKET BUTTON
+======================================== */
+
+.boarding-ticket-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: #095BA8;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.boarding-ticket-button:not(:disabled):hover {
+    background: #0B395F;
+}
+
+.boarding-ticket-button svg {
+    width: 19px;
+    height: 19px;
+}
+
+
+/* ========================================
+   MOBILE BOTTOM NAVIGATION
+======================================== */
+
+.tracking-bottom-nav {
+    display: none;
+}
+
+
+/* ========================================
+   LOADING ANIMATION
+======================================== */
+
+.tracking-loading-spinner {
+    animation: tracking-spin 0.8s linear infinite;
+}
+
+@keyframes tracking-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.tracking-page a:focus-visible,
+.tracking-page button:focus-visible {
+    outline: 3px solid #438FE5;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .tracking-sidebar {
+        width: 220px;
+        padding: 24px 15px;
+    }
+
+    .tracking-main {
+        margin-left: 220px;
+    }
+
+    .tracking-content {
+        padding: 20px 24px 35px;
+    }
+
+    .tracking-map-section {
+        height: 380px;
+    }
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+
+    .tracking-sidebar {
+        display: none;
+    }
+
+    .tracking-main {
+        margin-left: 0;
+        min-height: 100vh;
+    }
+
+    .tracking-header {
+        padding: 14px 18px;
+    }
+
+    .tracking-header-left {
+        gap: 10px;
+    }
+
+    .tracking-back,
+    .tracking-refresh {
+        width: 36px;
+        height: 36px;
+        background: transparent;
+    }
+
+    .tracking-heading h1 {
+        font-size: 18px;
+    }
+
+    .tracking-heading p {
+        font-size: 11px;
+        margin-top: 4px;
+    }
+
+    .tracking-content {
+        padding: 15px 16px
+            calc(100px + env(safe-area-inset-bottom));
+    }
+
+    .ferry-selector {
+        margin-bottom: 14px;
+    }
+
+    .ferry-selector label {
+        font-size: 11px;
+    }
+
+    .ferry-select-wrapper {
+        min-height: 46px;
+    }
+
+    .ferry-select-wrapper select {
+        font-size: 13px;
+    }
+
+    .tracking-map-section {
+        height: 320px;
+        border-radius: 14px;
+    }
+
+    .map-label {
+        top: 12px;
+        left: 10px;
+        font-size: 8px;
+        padding: 7px 8px;
+    }
+
+    .map-controls {
+        top: 12px;
+        right: 10px;
+        gap: 8px;
+    }
+
+    .map-controls button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .map-controls svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .ferry-info-card {
+        margin-top: 14px;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .ferry-info-header {
+        padding-bottom: 13px;
+    }
+
+    .ferry-info-header h2 {
+        font-size: 17px;
+    }
+
+    .ferry-info-header p {
+        font-size: 11px;
+    }
+
+    .trip-status-badge,
+    .signal-status-badge {
+        padding: 5px 9px;
+        font-size: 10px;
+    }
+
+    .ferry-metrics {
+        padding: 15px 0;
+        gap: 10px;
+    }
+
+    .ferry-metric {
+        gap: 8px;
+    }
+
+    .metric-icon {
+        width: 35px;
+        height: 35px;
+        border-radius: 9px;
+    }
+
+    .metric-icon svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .metric-details span {
+        font-size: 9px;
+    }
+
+    .metric-details strong {
+        font-size: 14px;
+    }
+
+    .ferry-journey {
+        padding-top: 15px;
+    }
+
+    .journey-location strong {
+        font-size: 15px;
+    }
+
+    .journey-location span {
+        font-size: 9px;
+    }
+
+    .tracking-signal-card {
+        padding: 14px;
+        margin-top: 13px;
+    }
+
+    .signal-title {
+        font-size: 13px;
+    }
+
+    .tracking-notice {
+        padding: 15px 6px;
+    }
+
+    .tracking-notice p {
+        font-size: 11px;
+    }
+
+    .boarding-ticket-button {
+        min-height: 48px;
+        font-size: 13px;
+    }
+
+    .tracking-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1100;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: center;
+        background: #FFFFFF;
+        border-top: 1px solid #D5E0EB;
+        padding: 10px 4px
+            calc(12px + env(safe-area-inset-bottom));
+        box-shadow: 0 -3px 12px rgba(16, 45, 70, 0.03);
+    }
+
+    .tracking-bottom-nav a,
+    .tracking-bottom-nav button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-width: 0;
+        min-height: 44px;
+        border: none;
+        background: transparent;
+        text-decoration: none;
+        color: #71859A;
+        font-size: 9px;
+        font-weight: 500;
+        padding: 0;
+    }
+
+    .tracking-bottom-nav svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .tracking-bottom-nav a {
+        color: #095BA8;
+        font-weight: 600;
+    }
+
+    .tracking-bottom-nav button:disabled {
+        opacity: 0.6;
+    }
+}
+
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 360px) {
+
+    .tracking-content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .tracking-map-section {
+        height: 280px;
+    }
+
+    .ferry-info-card {
+        padding: 12px;
+    }
+
+    .ferry-info-header h2 {
+        font-size: 15px;
+    }
+
+    .metric-details strong {
+        font-size: 12px;
+    }
+
+    .metric-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .journey-location strong {
+        font-size: 14px;
+    }
+
+    .tracking-bottom-nav a,
+    .tracking-bottom-nav button {
+        font-size: 8px;
+    }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tracking-page *,
+    .tracking-page *::before,
+    .tracking-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ========================================
+   PRFS STATION MARKERS
+======================================== */
+
+.station-marker-icon {
+    background: transparent;
+    border: none;
+}
+
+.station-marker {
+    width: 12px;
+    height: 12px;
+    border: 3px solid #095BA8;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 2px 5px rgba(16, 45, 70, 0.25);
+    transition: transform 0.2s ease;
+}
+
+.station-marker-icon:hover .station-marker {
+    transform: scale(1.3);
+}
+
+.station-tooltip {
+    background: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    color: #102D46;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 9px;
+    box-shadow: 0 2px 8px rgba(16, 45, 70, 0.12);
+}
+
+.tracking-page .leaflet-popup-content strong {
+    display: block;
+    color: #095BA8;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.tracking-page .leaflet-popup-content p {
+    margin: 5px 0;
+    font-size: 12px;
+    color: #71859A;
+}

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="referrer" content="no-referrer">
+
+<link rel="icon"
+      type="image/png"
+      href="../assets/logos/agos-logo.png">
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0F3B5C">
+
+    <title>AGOS | Personal Information</title>
+
+<link rel="stylesheet" href="../css/personal-info.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+
+<body>
+
+    <!-- Page Header -->
+
+    <header class="page-header">
+
+        <div class="header-content">
+
+            <a href="account.html"
+               class="back-button"
+               aria-label="Back to account">
+
+                <i data-lucide="arrow-left"></i>
+
+            </a>
+
+            <div class="header-title">
+
+                <h1>Personal Information</h1>
+
+                <p>Manage your passenger profile</p>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Content -->
+
+   <main class="main-content" data-protected hidden>
+
+        <!-- Loading State -->
+
+        <section id="loadingState"
+                 class="loading-state"
+                 role="status">
+
+            <div class="loading-spinner"></div>
+
+            <p>Loading your personal information...</p>
+
+        </section>
+
+
+        <!-- Error State -->
+
+        <section id="errorState"
+                 class="error-state"
+                 role="alert"
+                 hidden>
+
+            <i data-lucide="alert-circle"></i>
+
+            <h2>Unable to load your profile</h2>
+
+            <p id="errorMessage">
+                Please try again.
+            </p>
+
+            <button type="button"
+                    id="retryButton"
+                    class="primary-button">
+
+                Try Again
+
+            </button>
+
+        </section>
+
+
+        <!-- Profile Content -->
+
+        <div id="profileContent" hidden>
+
+
+            <!-- Profile Summary Card -->
+
+            <section class="profile-card">
+
+                <div class="profile-avatar"
+                     id="profileInitials">
+
+                    --
+
+                </div>
+
+                <h2 id="profileName">Passenger</h2>
+
+                <p class="profile-role">
+                    Passenger Account
+                </p>
+
+                <div class="profile-status">
+
+                    <i data-lucide="shield-check"></i>
+
+                    <span>Profile Completed</span>
+
+                </div>
+
+            </section>
+
+
+            <!-- Personal Details -->
+
+            <section class="information-card">
+
+                <div class="section-header">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+
+                            <i data-lucide="user-round"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2>Personal Details</h2>
+
+                            <p>Your registered information</p>
+
+                        </div>
+
+                    </div>
+
+                    <button type="button"
+                            id="editButton"
+                            class="edit-button">
+
+                        <i data-lucide="pencil"></i>
+
+                        <span>Edit</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- Information Form -->
+
+                <form id="personalInfoForm" novalidate>
+
+                    <!-- Full Name -->
+
+                    <div class="form-group">
+
+                        <label for="fullName">
+                            Full Name
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="user-round"></i>
+
+                            <input type="text"
+                                   id="fullName"
+                                   name="fullName"
+                                   maxlength="150"
+                                   autocomplete="name"
+                                   placeholder="Enter your full name"
+                                   required
+                                   readonly>
+
+                        </div>
+
+                        <span class="field-error"
+                              id="fullNameError"></span>
+
+                    </div>
+
+
+                    <!-- Email Address -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <div class="input-wrapper locked-input">
+
+                            <i data-lucide="mail"></i>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   autocomplete="email"
+                                   readonly>
+
+                            <i data-lucide="lock-keyhole"
+                               class="lock-icon"></i>
+
+                        </div>
+
+                        <p class="field-hint">
+                            Your registered email cannot be changed here.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Contact Number -->
+
+                    <div class="form-group">
+
+                        <label for="mobileNumber">
+                            Contact Number
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="phone"></i>
+
+                            <input type="tel"
+                                   id="mobileNumber"
+                                   name="mobileNumber"
+                                   maxlength="11"
+                                   inputmode="numeric"
+                                   autocomplete="tel-national"
+                                   placeholder="09XXXXXXXXX"
+                                   required
+                                   readonly>
+
+                        </div>
+
+                        <span class="field-error"
+                              id="mobileNumberError"></span>
+
+                    </div>
+
+
+                    <!-- Address -->
+
+                    <div class="form-group">
+
+                        <label for="address">
+                            Address
+                        </label>
+
+                        <div class="input-wrapper textarea-wrapper">
+
+                            <i data-lucide="map-pin"></i>
+
+                            <textarea id="address"
+                                      name="address"
+                                      rows="3"
+                                      maxlength="300"
+                                      autocomplete="street-address"
+                                      placeholder="Enter your complete address"
+                                      required
+                                      readonly></textarea>
+
+                        </div>
+
+                        <span class="field-error"
+                              id="addressError"></span>
+
+                    </div>
+
+
+                    <!-- Profession -->
+
+                    <div class="form-group">
+
+                        <label for="profession">
+                            Profession
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="briefcase-business"></i>
+
+                            <input type="text"
+                                   id="profession"
+                                   name="profession"
+                                   maxlength="100"
+                                   placeholder="Enter your profession"
+                                   required
+                                   readonly>
+
+                        </div>
+
+                        <span class="field-error"
+                              id="professionError"></span>
+
+                    </div>
+
+
+                    <!-- Gender -->
+
+                    <div class="form-group">
+
+                        <label for="gender">
+                            Gender
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="users-round"></i>
+
+                            <select id="gender"
+                                    name="gender"
+                                    required
+                                    disabled>
+
+                                <option value="">
+                                    Select gender
+                                </option>
+
+                                <option value="Male">
+                                    Male
+                                </option>
+
+                                <option value="Female">
+                                    Female
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                                <option value="Prefer not to say">
+                                    Prefer not to say
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <span class="field-error"
+                              id="genderError"></span>
+
+                    </div>
+
+
+                    <!-- Edit Mode Actions -->
+
+                    <div id="formActions"
+                         class="form-actions"
+                         hidden>
+
+                        <button type="button"
+                                id="cancelEditButton"
+                                class="secondary-button">
+
+                            Cancel
+
+                        </button>
+
+                        <button type="submit"
+                                id="saveButton"
+                                class="primary-button">
+
+                            <i data-lucide="check"></i>
+
+                            <span id="saveButtonText">
+                                Save Changes
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Electronic Signature -->
+
+            <section class="information-card signature-card">
+
+                <div class="section-header">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+
+                            <i data-lucide="signature"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2>Electronic Signature</h2>
+
+                            <p>Your registered passenger signature</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Existing Signature Preview -->
+
+                <div class="signature-preview"
+                     id="signaturePreview">
+
+                    <div id="signatureLoading"
+                         class="signature-loading">
+
+                        <div class="loading-spinner"></div>
+
+                        <p>Loading signature...</p>
+
+                    </div>
+
+                    <img id="signatureImage"
+                         alt="Your registered electronic signature"
+                         hidden>
+
+                    <div id="signatureUnavailable"
+                         class="signature-unavailable"
+                         hidden>
+
+                        <i data-lucide="image-off"></i>
+
+                        <p>Signature unavailable</p>
+
+                        <button type="button"
+                                id="retrySignatureButton"
+                                class="text-button">
+
+                            Try Again
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button type="button"
+                        id="replaceSignatureButton"
+                        class="outline-button">
+
+                    <i data-lucide="pen-line"></i>
+
+                    Replace Signature
+
+                </button>
+
+
+                <div class="signature-security-note">
+
+                    <i data-lucide="shield-check"></i>
+
+                    <p>
+                        Your electronic signature is securely stored
+                        and used for passenger documentation.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Privacy Information -->
+
+            <section class="privacy-card">
+
+                <div class="privacy-icon">
+
+                    <i data-lucide="shield-check"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Your information is protected</h3>
+
+                    <p>
+                        Your personal information is used for ferry
+                        reservations, passenger verification, and
+                        authorized passenger documentation.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- Signature Replacement Modal -->
+
+    <dialog id="signatureModal"
+            class="modal"
+            aria-labelledby="signatureModalTitle">
+
+        <div class="modal-container">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="signatureModalTitle">
+                        Replace Signature
+                    </h2>
+
+                    <p>
+                        Draw your new electronic signature below.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="closeSignatureModal"
+                        class="icon-button"
+                        aria-label="Close signature dialog">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="signature-canvas-container">
+
+                    <canvas id="signatureCanvas"
+                            width="600"
+                            height="240"
+                            aria-label="Electronic signature drawing area">
+                    </canvas>
+
+                    <div id="signaturePlaceholder"
+                         class="signature-placeholder">
+
+                        <i data-lucide="pen-line"></i>
+
+                        <span>Sign here</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="signature-tools">
+
+                    <button type="button"
+                            id="clearSignatureButton"
+                            class="text-button">
+
+                        <i data-lucide="eraser"></i>
+
+                        Clear Signature
+
+                    </button>
+
+                </div>
+
+
+                <p id="signatureError"
+                   class="field-error"
+                   role="alert"></p>
+
+
+                <div class="signature-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        Your new signature will be used for future
+                        passenger documentation. Existing historical
+                        records will not be intentionally modified.
+                    </p>
+
+                </div>
+
+
+                <label class="confirmation-checkbox">
+
+                    <input type="checkbox"
+                           id="signatureConsent">
+
+                    <span>
+                        I confirm that this is my electronic signature.
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        id="cancelSignatureButton"
+                        class="secondary-button">
+
+                    Cancel
+
+                </button>
+
+                <button type="button"
+                        id="saveSignatureButton"
+                        class="primary-button"
+                        disabled>
+
+                    <i data-lucide="check"></i>
+
+                    <span id="saveSignatureButtonText">
+                        Save Signature
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- Discard Changes Modal -->
+
+    <dialog id="discardModal"
+            class="modal"
+            aria-labelledby="discardModalTitle">
+
+        <div class="modal-container">
+
+            <div class="modal-header">
+
+                <h2 id="discardModalTitle">
+                    Discard Changes?
+                </h2>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p>
+                    You have unsaved changes. Are you sure you
+                    want to discard them?
+                </p>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        id="continueEditingButton"
+                        class="secondary-button">
+
+                    Continue Editing
+
+                </button>
+
+                <button type="button"
+                        id="discardChangesButton"
+                        class="danger-button">
+
+                    Discard
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- Toast Notification -->
+
+    <div id="toast"
+         class="toast"
+         role="status"
+         aria-live="polite"
+         hidden>
+
+        <div id="toastIcon" class="toast-icon"></div>
+
+        <div class="toast-content">
+
+            <strong id="toastTitle"></strong>
+
+            <p id="toastMessage"></p>
+
+        </div>
+
+        <button type="button"
+                id="closeToastButton"
+                class="icon-button"
+                aria-label="Dismiss notification">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/auth-guard.js"></script>
+    <script src="../js/personal-info.js" defer></script>
+
+</body>
+</html>

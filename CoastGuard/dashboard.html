@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Coast Guard Dashboard | AGOS</title>
+
+    <!-- Favicon -->
+
+    <link rel="icon"
+        type="image/png"
+        href="../assets/logos/agos-logo.png">
+
+    <!-- Stylesheets -->
+
+    <link rel="stylesheet" href="../css/global.css">
+
+    <link rel="stylesheet" href="../css/coast-guard.css">
+
+    <!-- Lucide Icons -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Prevent unauthorized content display -->
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+
+</head>
+
+<body class="coast-guard-page">
+
+
+    <!-- PROTECTED DASHBOARD -->
+
+    <div
+        class="cg-layout"
+        data-coast-guard-protected
+        hidden>
+
+
+        <!-- =================================
+             DESKTOP SIDEBAR
+        ================================== -->
+
+        <aside class="cg-sidebar">
+
+            <div class="cg-sidebar-brand">
+
+                <img
+                    src="../assets/logos/agos-logo.png"
+                    alt="AGOS"
+                    class="cg-sidebar-logo">
+
+                <span>Coast Guard Portal</span>
+
+            </div>
+
+
+            <nav class="cg-sidebar-nav"
+                aria-label="Main navigation">
+
+                <a href="dashboard.html"
+                    class="cg-nav-item active"
+                    aria-current="page">
+
+                    <i data-lucide="house"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+
+                <button
+                    type="button"
+                    class="cg-nav-item"
+                    disabled>
+
+                    <i data-lucide="ship"></i>
+
+                    <span>Today's Trips</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="cg-nav-item"
+                    disabled>
+
+                    <i data-lucide="map-pin"></i>
+
+                    <span>GPS Tracking</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="cg-nav-item"
+                    disabled>
+
+                    <i data-lucide="user-round"></i>
+
+                    <span>My Account</span>
+
+                </button>
+
+            </nav>
+
+
+            <button
+                type="button"
+                class="cg-sidebar-logout"
+                data-logout>
+
+                <i data-lucide="log-out"></i>
+
+                <span>Log Out</span>
+
+            </button>
+
+        </aside>
+
+
+        <!-- =================================
+             MAIN DASHBOARD
+        ================================== -->
+
+        <main class="cg-main">
+
+
+            <!-- HEADER -->
+
+            <header class="cg-header">
+
+                <div class="cg-header-brand">
+
+                    <div class="cg-header-icon">
+
+                        <i data-lucide="shield-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h1>Coast Guard Dashboard</h1>
+
+                        <p>Pasig River Ferry Service</p>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="cg-header-logout"
+                    aria-label="Log out"
+                    data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                </button>
+
+            </header>
+
+
+            <!-- DASHBOARD CONTENT -->
+
+            <div class="cg-content">
+
+
+                <!-- GREETING -->
+
+                <section class="cg-greeting">
+
+                    <div>
+
+                        <p id="cgCurrentDate"
+                            class="cg-date">
+                            Loading date...
+                        </p>
+
+                        <h2 id="cgGreeting">
+                            Welcome, Officer
+                        </h2>
+
+                        <p class="cg-greeting-subtitle">
+                            Manage your assigned ferry operations.
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        id="cgOfficerAvatar"
+                        class="cg-avatar">
+
+                        CG
+
+                    </div>
+
+                </section>
+
+
+                <!-- DASHBOARD MESSAGE -->
+
+                <p
+                    id="cgDashboardMessage"
+                    class="cg-message"
+                    role="status"
+                    aria-live="polite">
+                </p>
+
+
+                <!-- =================================
+                     ASSIGNED FERRY
+                ================================== -->
+
+                <section class="cg-assignment-card">
+
+                    <p class="cg-card-label">
+                        Today's Assigned Ferry
+                    </p>
+
+
+                    <!-- NO ASSIGNMENT STATE -->
+
+                    <div id="cgEmptyAssignment"
+                        class="cg-empty-assignment">
+
+                        <i data-lucide="ship"></i>
+
+                        <h3>No ferry assigned</h3>
+
+                        <p>
+                            Your ferry assignment will appear
+                            here once assigned by the
+                            central administrator.
+                        </p>
+
+                    </div>
+
+
+                    <!-- ACTIVE ASSIGNMENT STATE -->
+
+                    <div id="cgActiveAssignment" hidden>
+
+                        <div class="cg-ferry-info">
+
+                            <div class="cg-ferry-icon">
+
+                                <i data-lucide="ship"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3 id="cgFerryName">—</h3>
+
+                                <p id="cgFerryCapacity">—</p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="cg-assignment-divider">
+                        </div>
+
+
+                        <div class="cg-route-info">
+
+                            <p id="cgRouteName">—</p>
+
+                            <span id="cgScheduleCode">—</span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     TRIP SELECTION
+                ================================== -->
+
+                <section class="cg-card">
+
+                    <div class="cg-card-header">
+
+                        <h3>
+
+                            <i data-lucide="calendar-days"></i>
+
+                            Today's Trips
+
+                        </h3>
+
+                    </div>
+
+
+                    <div class="cg-trip-selector">
+
+                        <label for="cgTripSelect">
+
+                            Select a ferry trip
+
+                        </label>
+
+                        <select id="cgTripSelect" disabled>
+
+                            <option value="">
+                                No available trips
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="cg-divider"></div>
+
+
+                    <div class="cg-info-row">
+
+                        <span>Trip Status</span>
+
+                        <span
+                            id="cgTripStatus"
+                            class="cg-status-badge">
+
+                            No Trip
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="cg-info-row">
+
+                        <span>
+
+                            <i data-lucide="clock"></i>
+
+                            Departure
+
+                        </span>
+
+                        <strong id="cgDepartureTime">
+
+                            —
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="cg-info-row">
+
+                        <span>
+
+                            <i data-lucide="clock-3"></i>
+
+                            Expected Arrival
+
+                        </span>
+
+                        <strong id="cgArrivalTime">
+
+                            —
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="cg-info-row">
+
+                        <span>
+
+                            <i data-lucide="map-pin"></i>
+
+                            Current Station
+
+                        </span>
+
+                        <strong id="cgCurrentStation">
+
+                            —
+
+                        </strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     START TRIP BUTTON
+                ================================== -->
+
+                <button
+                    type="button"
+                    id="cgStartTripButton"
+                    class="cg-button cg-button-primary"
+                    disabled>
+
+                    <i data-lucide="play-circle"></i>
+
+                    <span>Start Ferry Trip</span>
+
+                </button>
+
+
+                <!-- =================================
+                     GPS TRACKING PANEL
+                ================================== -->
+
+                <section class="cg-card cg-gps-card">
+
+                    <div class="cg-card-header">
+
+                        <h3>
+
+                            <i data-lucide="satellite"></i>
+
+                            GPS Tracking
+
+                        </h3>
+
+                        <span
+                            id="cgGpsStatus"
+                            class="cg-status-badge">
+
+                            Standby
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="cg-gps-notice">
+
+                        <i data-lucide="info"></i>
+
+                        <p id="cgGpsNotice">
+
+                            GPS tracking will begin when
+                            an authorized ferry trip starts.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="cg-divider"></div>
+
+
+                    <div class="cg-info-row">
+
+                        <span>Latitude</span>
+
+                        <strong id="cgLatitude">—</strong>
+
+                    </div>
+
+
+                    <div class="cg-info-row">
+
+                        <span>Longitude</span>
+
+                        <strong id="cgLongitude">—</strong>
+
+                    </div>
+
+
+                    <div class="cg-info-row">
+
+                        <span>GPS Accuracy</span>
+
+                        <strong id="cgAccuracy">—</strong>
+
+                    </div>
+
+
+                    <div class="cg-info-row">
+
+                        <span>Speed</span>
+
+                        <strong id="cgSpeed">—</strong>
+
+                    </div>
+
+
+                    <div class="cg-info-row">
+
+                        <span>Last Transmission</span>
+
+                        <strong id="cgLastTransmission">
+
+                            —
+
+                        </strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     END TRIP BUTTON
+                ================================== -->
+
+                <button
+                    type="button"
+                    id="cgEndTripButton"
+                    class="cg-button cg-button-danger"
+                    disabled>
+
+                    <i data-lucide="square"></i>
+
+                    <span>End Ferry Trip</span>
+
+                </button>
+
+
+                <!-- GPS REMINDER -->
+
+                <div class="cg-reminder">
+
+                    <i data-lucide="smartphone"></i>
+
+                    <p>
+                        Keep your device connected to the
+                        internet, enable location services,
+                        and keep AGOS open during the trip.
+                    </p>
+
+                </div>
+
+
+                <footer class="cg-footer">
+
+                    AGOS · Coast Guard Operations Portal
+
+                </footer>
+
+            </div>
+
+        </main>
+
+
+        <!-- =================================
+             MOBILE BOTTOM NAVIGATION
+        ================================== -->
+
+        <nav
+            class="cg-bottom-nav"
+            aria-label="Mobile navigation">
+
+            <a
+                href="dashboard.html"
+                class="cg-bottom-item active"
+                aria-current="page">
+
+                <i data-lucide="house"></i>
+
+                <span>Home</span>
+
+            </a>
+
+
+            <button
+                type="button"
+                class="cg-bottom-item"
+                disabled>
+
+                <i data-lucide="ship"></i>
+
+                <span>Trips</span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="cg-bottom-item"
+                disabled>
+
+                <i data-lucide="map-pin"></i>
+
+                <span>Tracking</span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="cg-bottom-item"
+                disabled>
+
+                <i data-lucide="user-round"></i>
+
+                <span>Account</span>
+
+            </button>
+
+        </nav>
+
+    </div>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <!-- Supabase -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+
+    <script src="../js/supabase.js"></script>
+
+
+    <!-- Authentication Guard -->
+
+    <script src="../js/coast-guard-guard.js"></script>
+
+
+    <!-- GPS Tracking -->
+
+    <script src="../js/ferry-tracking.js"></script>
+
+
+    <!-- Dashboard Operations -->
+
+    <script src="../js/coast-guard.js"></script>
+
+
+    <!-- Logout -->
+
+    <script src="../js/logout.js"></script>
+
+
+    <!-- Initialize Icons -->
+
+    <script>
+
+        if (typeof lucide !== "undefined") {
+
+            lucide.createIcons();
+
+        }
+
+    </script>
+
+</body>
+
+</html>

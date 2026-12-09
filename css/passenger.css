@@ -1,0 +1,811 @@
+
+/* ========================================
+   AGOS PASSENGER DASHBOARD
+======================================== */
+
+.passenger-page {
+    min-height: 100vh;
+    background: #F1F5F8;
+    color: #102D46;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   DESKTOP SIDEBAR
+======================================== */
+
+.dashboard-sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #FFFFFF;
+    border-right: 1px solid #D5E0EB;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 20px;
+    z-index: 100;
+}
+
+.sidebar-brand {
+    text-align: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #D5E0EB;
+}
+
+.sidebar-logo {
+    width: 145px;
+    height: auto;
+    margin-bottom: 12px;
+}
+
+.sidebar-brand p {
+    font-size: 12px;
+    color: #71859A;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 15px 18px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #71859A;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.nav-link svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+}
+
+.nav-link.active {
+    background: #E5EFF9;
+    color: #095BA8;
+    font-weight: 600;
+}
+
+.nav-link:not(:disabled):hover {
+    background: #E5EFF9;
+    color: #095BA8;
+}
+
+.sidebar-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: auto;
+    padding: 14px;
+    border: 1px solid #FECACA;
+    border-radius: 10px;
+    background: #FEF2F2;
+    color: #DC2626;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.sidebar-logout:hover {
+    background: #DC2626;
+    color: #FFFFFF;
+}
+
+
+/* ========================================
+   MAIN DASHBOARD
+======================================== */
+
+.dashboard-main {
+    width: calc(100% - 250px);
+    margin-left: 250px;
+    min-height: 100vh;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 40px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #D5E0EB;
+}
+
+.dashboard-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #E5EFF9;
+    color: #095BA8;
+}
+
+.header-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.dashboard-heading h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #102D46;
+    margin-bottom: 4px;
+}
+
+.dashboard-heading p {
+    font-size: 12px;
+    color: #71859A;
+}
+
+.notification-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 10px;
+    background: #F1F5F8;
+    color: #095BA8;
+}
+
+.notification-button svg {
+    width: 22px;
+    height: 22px;
+}
+
+.dashboard-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 40px;
+}
+
+
+/* ========================================
+   PASSENGER GREETING
+======================================== */
+
+.greeting-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.greeting-section > div:first-child {
+    min-width: 0;
+}
+
+.current-date {
+    font-size: 14px;
+    color: #71859A;
+    margin-bottom: 6px;
+}
+
+.greeting-section h2 {
+    font-size: 30px;
+    font-weight: 600;
+    color: #102D46;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.passenger-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #0B395F;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   NEW RESERVATION BUTTON
+======================================== */
+
+.new-reservation-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 16px;
+    margin-bottom: 22px;
+    border: none;
+    border-radius: 10px;
+    background: #095BA8;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.new-reservation-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.new-reservation-button:not(:disabled):hover {
+    background: #0B395F;
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+   NEXT TRIP CARD
+======================================== */
+
+.next-trip-card {
+    position: relative;
+    padding: 25px;
+    margin-bottom: 24px;
+    border-radius: 16px;
+    background: #0B395F;
+    color: #FFFFFF;
+    box-shadow: 0 5px 15px rgba(11, 57, 95, 0.12);
+}
+
+.next-trip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.next-trip-header h3 {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    color: #D5E0EB;
+}
+
+
+/* EMPTY TRIP STATE */
+
+.empty-trip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px 15px 20px;
+}
+
+.empty-trip-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.empty-trip-icon svg {
+    width: 25px;
+    height: 25px;
+    color: #FFFFFF;
+}
+
+.empty-trip h4 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.empty-trip p {
+    max-width: 340px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #C5D7E8;
+}
+
+
+/* ACTIVE TRIP STATE */
+
+.trip-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    margin-bottom: 15px;
+    border-radius: 20px;
+    background: #D1FAE5;
+    color: #047857;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.trip-details {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.trip-details > svg {
+    width: 24px;
+    height: 24px;
+    color: #83E0D5;
+    flex-shrink: 0;
+}
+
+.trip-terminal {
+    flex: 1;
+    min-width: 0;
+}
+
+.trip-terminal h4 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.trip-terminal p {
+    font-size: 12px;
+    color: #C5D7E8;
+}
+
+#tripTime {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.trip-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.trip-footer p {
+    font-size: 12px;
+    color: #C5D7E8;
+}
+
+.view-ticket-button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 0;
+    border: none;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.view-ticket-button svg {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* ========================================
+   QUICK ACTION CARDS
+======================================== */
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.quick-action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 150px;
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #D5E0EB;
+    border-radius: 16px;
+    text-align: left;
+    color: #102D46;
+    transition: 0.25s ease;
+}
+
+.quick-action-card:not(:disabled):hover {
+    transform: translateY(-4px);
+    border-color: #438FE5;
+    box-shadow: 0 8px 20px rgba(9, 91, 168, 0.08);
+}
+
+.action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: #E5EFF9;
+    color: #102D46;
+}
+
+.action-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.quick-action-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.quick-action-card p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #71859A;
+}
+
+
+/* ========================================
+   DISABLED FEATURES
+======================================== */
+
+.passenger-page button:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.passenger-page button:not(:disabled) {
+    cursor: pointer;
+}
+
+.passenger-page button:focus-visible,
+.passenger-page a:focus-visible {
+    outline: 3px solid #438FE5;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   MOBILE NAVIGATION AND LOGOUT
+======================================== */
+
+.bottom-navigation {
+    display: none;
+}
+
+.mobile-logout {
+    display: none;
+}
+
+
+/* ========================================
+   TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .dashboard-sidebar {
+        width: 220px;
+        padding: 25px 15px;
+    }
+
+    .dashboard-main {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+    }
+
+    .dashboard-header {
+        padding: 20px 25px;
+    }
+
+    .dashboard-content {
+        padding: 28px 25px;
+    }
+
+    .greeting-section h2 {
+        font-size: 25px;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+
+    .dashboard-sidebar {
+        display: none;
+    }
+
+    .dashboard-main {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .dashboard-header {
+        padding: 15px 20px;
+    }
+
+    .dashboard-heading {
+        gap: 10px;
+    }
+
+    .header-icon {
+        width: 34px;
+        height: 34px;
+        background: transparent;
+    }
+
+    .header-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 19px;
+        margin-bottom: 3px;
+    }
+
+    .dashboard-heading p {
+        font-size: 10px;
+    }
+
+    .notification-button {
+        background: transparent;
+    }
+
+    .dashboard-content {
+        padding: 22px 20px
+            calc(100px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .greeting-section {
+        margin-bottom: 20px;
+    }
+
+    .current-date {
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .greeting-section h2 {
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    .passenger-avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 12px;
+    }
+
+    .new-reservation-button {
+        min-height: 46px;
+        padding: 13px;
+        margin-bottom: 16px;
+        border-radius: 9px;
+        font-size: 13px;
+    }
+
+    .next-trip-card {
+        padding: 20px;
+        margin-bottom: 18px;
+        border-radius: 14px;
+    }
+
+    .next-trip-header h3 {
+        font-size: 10px;
+    }
+
+    .empty-trip h4 {
+        font-size: 15px;
+    }
+
+    .empty-trip p {
+        font-size: 12px;
+    }
+
+    .trip-terminal h4 {
+        font-size: 16px;
+    }
+
+    #tripTime {
+        font-size: 12px;
+    }
+
+    .quick-actions {
+        gap: 12px;
+    }
+
+    .quick-action-card {
+        min-height: 120px;
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .action-icon {
+        width: 34px;
+        height: 34px;
+        margin-bottom: 12px;
+        border-radius: 9px;
+    }
+
+    .action-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .quick-action-card h3 {
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .quick-action-card p {
+        font-size: 10px;
+    }
+
+
+    /* FIXED BOTTOM NAVIGATION */
+
+    .bottom-navigation {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        background: #FFFFFF;
+        border-top: 1px solid #D5E0EB;
+        padding: 10px 4px
+            calc(10px + env(safe-area-inset-bottom, 0px));
+        z-index: 100;
+    }
+
+    .bottom-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-width: 0;
+        min-height: 44px;
+        padding: 4px 0;
+        border: none;
+        background: transparent;
+        color: #71859A;
+        text-decoration: none;
+    }
+
+    .bottom-nav-item svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .bottom-nav-item span {
+        font-size: 9px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .bottom-nav-item.active {
+        color: #095BA8;
+    }
+
+    .bottom-nav-item.active span {
+        font-weight: 700;
+    }
+
+
+    /* TEMPORARY MOBILE LOGOUT */
+
+    .mobile-logout {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        margin-top: 22px;
+        padding: 13px;
+        border: 1px solid #FECACA;
+        border-radius: 10px;
+        background: #FEF2F2;
+        color: #DC2626;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .mobile-logout svg {
+        width: 18px;
+        height: 18px;
+    }
+
+}
+
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 360px) {
+
+    .dashboard-content {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .greeting-section h2 {
+        font-size: 19px;
+    }
+
+    .quick-action-card {
+        padding: 12px;
+    }
+
+    .quick-actions {
+        gap: 10px;
+    }
+
+    .bottom-nav-item span {
+        font-size: 8px;
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .passenger-page *,
+    .passenger-page *::before,
+    .passenger-page *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+

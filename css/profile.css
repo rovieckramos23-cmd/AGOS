@@ -1,0 +1,502 @@
+
+/* ========================================
+   AGOS COMPLETE PASSENGER PROFILE
+======================================== */
+
+.profile-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    background: var(--white);
+}
+
+
+/* DESKTOP BACKGROUND */
+
+.profile-banner {
+    display: none;
+}
+
+
+/* PROFILE PANEL */
+
+.profile-panel {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* PROFILE HEADER */
+
+.profile-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 65px;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-header h2 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.profile-back {
+    position: absolute;
+    left: 18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--primary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.25s ease;
+}
+
+.profile-back svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* PROFILE CONTAINER */
+
+.profile-container {
+    width: 100%;
+    max-width: 460px;
+    margin: auto;
+    padding: 28px 24px 40px;
+}
+
+.profile-logo {
+    display: block;
+    width: 150px;
+    height: auto;
+    margin: 0 auto 24px;
+    transition: transform 0.25s ease;
+}
+
+
+/* REGISTRATION PROGRESS */
+
+.profile-progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.profile-progress-label span:first-child {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.profile-progress {
+    width: 100%;
+    height: 6px;
+    background: #E4EDF5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.profile-progress-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 20px;
+}
+
+
+/* PROFILE INTRODUCTION */
+
+.profile-container h1 {
+    color: var(--primary-dark);
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.profile-subtitle {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+
+/* ========================================
+   PROFILE INPUT FIELDS
+======================================== */
+
+.profile-field {
+    margin-bottom: 18px;
+}
+
+.profile-field > label {
+    display: block;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+}
+
+.profile-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 14px;
+
+    background: var(--white);
+    transition: all 0.25s ease;
+}
+
+.profile-input > svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--primary-dark);
+}
+
+.profile-input input,
+.profile-input textarea,
+.profile-input select {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 14px 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font: inherit;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.profile-input textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.profile-input:has(textarea) {
+    align-items: flex-start;
+}
+
+.profile-input:has(textarea) > svg {
+    margin-top: 14px;
+}
+
+.profile-input input::placeholder,
+.profile-input textarea::placeholder {
+    color: var(--muted);
+}
+
+.profile-input select:invalid {
+    color: var(--muted);
+}
+
+.profile-input:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(9, 91, 168, 0.10);
+}
+
+
+/* ========================================
+   ELECTRONIC SIGNATURE PAD
+======================================== */
+
+.signature-container {
+    position: relative;
+    width: 100%;
+    height: 150px;
+
+    border: 1px dashed #AABFD3;
+    border-radius: 10px;
+    background: #F8FAFC;
+
+    overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+.signature-container:focus-within {
+    border-color: var(--primary);
+}
+
+#signaturePad {
+    display: block;
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    cursor: crosshair;
+    touch-action: none;
+}
+
+#signaturePlaceholder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 90%;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+
+    pointer-events: none;
+}
+
+.signature-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.clear-signature {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    width: auto;
+    padding: 6px 0;
+
+    border: none;
+    background: transparent;
+    color: var(--primary);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.clear-signature svg {
+    width: 15px;
+    height: 15px;
+}
+
+.signature-note {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+
+/* ========================================
+   PRIVACY NOTICE
+======================================== */
+
+.profile-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 14px;
+    margin: 20px 0;
+
+    background: #EAF3FF;
+    border-radius: 8px;
+}
+
+.profile-notice svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: var(--primary);
+}
+
+.profile-notice p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--primary-dark);
+}
+
+
+/* VALIDATION MESSAGE */
+
+#profileMessage {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#profileMessage:not(:empty) {
+    margin-bottom: 14px;
+}
+
+#profileMessage.error {
+    color: var(--danger);
+}
+
+#profileMessage.success {
+    color: var(--success);
+}
+
+
+/* COMPLETE PROFILE BUTTON */
+
+.profile-container .btn {
+    width: 100%;
+    min-height: 48px;
+}
+
+.profile-container .btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* ========================================
+   HOVER EFFECTS
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .profile-logo:hover {
+        transform: scale(1.06);
+    }
+
+    .profile-back:hover {
+        background: var(--primary);
+        color: var(--white);
+        transform: translateX(-3px);
+    }
+
+    .profile-input:hover {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(9, 91, 168, 0.08);
+    }
+
+    .signature-container:hover {
+        border-color: var(--primary);
+        background: #F1F7FF;
+    }
+
+    .clear-signature:hover {
+        color: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+}
+
+.profile-back:active,
+.clear-signature:active {
+    transform: scale(0.95);
+}
+
+.profile-back:focus-visible,
+.clear-signature:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 767px) {
+
+    .profile-container {
+        padding: 24px 20px 32px;
+    }
+
+    .profile-logo {
+        width: 140px;
+    }
+
+    .profile-container h1 {
+        font-size: 25px;
+    }
+
+}
+
+
+/* ========================================
+   DESKTOP RESPONSIVENESS
+======================================== */
+
+@media (min-width: 768px) {
+
+    .profile-banner {
+        display: flex;
+        align-items: flex-end;
+
+        width: 55%;
+        min-height: 100dvh;
+        padding: 40px;
+
+        background-color: #526D82;
+        background-image:
+            url('../assets/images/ferry-background.jpg');
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .profile-banner .tagline {
+        margin-bottom: 0;
+    }
+
+    .profile-panel {
+        width: 45%;
+    }
+
+    .profile-header {
+        min-height: 75px;
+    }
+
+    .profile-container {
+        padding: 32px 35px;
+    }
+
+    .profile-logo {
+        width: 170px;
+    }
+
+    .profile-container h1 {
+        font-size: 30px;
+    }
+
+    .signature-container {
+        height: 170px;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .profile-logo,
+    .profile-back,
+    .profile-input,
+    .signature-container,
+    .clear-signature {
+        transition: none;
+        transform: none !important;
+    }
+
+}

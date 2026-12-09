@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AGOS | Complete Profile</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/profile.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <main class="profile-page">
+
+        <!-- DESKTOP BACKGROUND -->
+
+        <section class="profile-banner">
+
+            <div class="tagline">
+                Let's cross the river together.
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE PANEL -->
+
+        <section class="profile-panel">
+
+            <header class="profile-header">
+
+                <a href="register.html"
+                   class="profile-back"
+                   aria-label="Go back">
+
+                    <i data-lucide="arrow-left"></i>
+
+                </a>
+
+                <h2>Complete Your Profile</h2>
+
+            </header>
+
+
+            <div class="profile-container">
+
+                <!-- AGOS LOGO -->
+
+                <img
+                    src="assets/logos/agos-logo.png"
+                    alt="AGOS"
+                    class="profile-logo"
+                >
+
+
+                <!-- REGISTRATION PROGRESS -->
+
+                <div class="profile-progress-label">
+
+                    <span>Step 2 of 2</span>
+
+                    <span>Passenger Information</span>
+
+                </div>
+
+                <div class="profile-progress">
+
+                    <div class="profile-progress-fill"></div>
+
+                </div>
+
+
+                <!-- INTRODUCTION -->
+
+                <h1>Tell us about yourself.</h1>
+
+                <p class="profile-subtitle">
+
+                    Complete your profile for a smoother
+                    boarding experience.
+
+                </p>
+
+
+                <!-- PROFILE FORM -->
+
+                <form id="profileForm">
+
+                    <!-- COMPLETE ADDRESS -->
+
+                    <div class="profile-field">
+
+                        <label for="address">
+                            COMPLETE ADDRESS
+                        </label>
+
+                        <div class="profile-input">
+
+                            <i data-lucide="map-pin"></i>
+
+                            <textarea
+                                id="address"
+                                placeholder="Enter your complete address"
+                                autocomplete="street-address"
+                                rows="3"
+                                maxlength="300"
+                                required
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROFESSION -->
+
+                    <div class="profile-field">
+
+                        <label for="profession">
+                            PROFESSION / OCCUPATION
+                        </label>
+
+                        <div class="profile-input">
+
+                            <i data-lucide="briefcase"></i>
+
+                            <input
+                                type="text"
+                                id="profession"
+                                placeholder="Enter your occupation"
+                                maxlength="100"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- GENDER -->
+
+                    <div class="profile-field">
+
+                        <label for="gender">
+                            GENDER
+                        </label>
+
+                        <div class="profile-input">
+
+                            <i data-lucide="users"></i>
+
+                            <select id="gender" required>
+
+                                <option value="" disabled selected>
+                                    Select gender
+                                </option>
+
+                                <option value="Male">
+                                    Male
+                                </option>
+
+                                <option value="Female">
+                                    Female
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                                <option value="Prefer not to say">
+                                    Prefer not to say
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ELECTRONIC SIGNATURE -->
+
+                    <div class="profile-field">
+
+                        <label id="signatureLabel">
+                            ELECTRONIC SIGNATURE
+                        </label>
+
+                        <div class="signature-container">
+
+                            <canvas
+                                id="signaturePad"
+                                aria-labelledby="signatureLabel"
+                            ></canvas>
+
+                            <span id="signaturePlaceholder">
+
+                                Sign here using your
+                                finger or mouse
+
+                            </span>
+
+                        </div>
+
+                        <div class="signature-actions">
+
+                            <button
+                                type="button"
+                                id="clearSignature"
+                                class="clear-signature"
+                            >
+
+                                <i data-lucide="eraser"></i>
+
+                                Clear Signature
+
+                            </button>
+
+                        </div>
+
+                        <p class="signature-note">
+
+                            Your electronic signature will
+                            be used for passenger manifest
+                            preparation.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- PRIVACY NOTICE -->
+
+                    <div class="profile-notice">
+
+                        <i data-lucide="shield-check"></i>
+
+                        <p>
+
+                            Your personal information will
+                            be used for passenger registration,
+                            ferry reservations, and passenger
+                            manifest preparation.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- VALIDATION MESSAGE -->
+
+                    <p id="profileMessage" role="status"></p>
+
+
+                    <!-- COMPLETE PROFILE BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+
+                        Complete Profile
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="js/supabase.js"></script>
+
+<script src="js/profile.js"></script>
+
+
+    <script>
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+    </script>
+
+</body>
+
+</html>

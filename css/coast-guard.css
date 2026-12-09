@@ -1,0 +1,1036 @@
+
+/* ========================================
+   AGOS - COAST GUARD DASHBOARD
+======================================== */
+
+.coast-guard-page {
+    background: #f1f5f8;
+    color: #102d46;
+    min-height: 100vh;
+}
+
+.cg-layout {
+    min-height: 100vh;
+}
+
+
+/* ========================================
+   DESKTOP SIDEBAR
+======================================== */
+
+.cg-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 250px;
+    padding: 28px 20px;
+
+    background: #ffffff;
+    border-right: 1px solid #d5e0eb;
+    z-index: 100;
+}
+
+.cg-sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    padding-bottom: 28px;
+    border-bottom: 1px solid #e5edf5;
+}
+
+.cg-sidebar-logo {
+    width: 140px;
+    height: auto;
+}
+
+.cg-sidebar-brand span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #71859a;
+}
+
+.cg-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+.cg-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 14px 16px;
+
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+
+    color: #71859a;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.cg-nav-item svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.cg-nav-item.active {
+    background: #e8f1fb;
+    color: #095ba8;
+    font-weight: 600;
+}
+
+.cg-nav-item:not(:disabled):hover {
+    background: #edf5fc;
+    color: #095ba8;
+}
+
+.cg-nav-item:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   SIDEBAR LOGOUT
+======================================== */
+
+.cg-sidebar-logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: auto;
+    padding: 14px 16px;
+
+    background: #fef2f2;
+    border: none;
+    border-radius: 10px;
+
+    color: #dc2626;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cg-sidebar-logout:hover {
+    background: #fee2e2;
+}
+
+.cg-sidebar-logout svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ========================================
+   MAIN DASHBOARD
+======================================== */
+
+.cg-main {
+    margin-left: 250px;
+    min-width: 0;
+    min-height: 100vh;
+}
+
+.cg-header {
+    position: sticky;
+    top: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 80px;
+    padding: 18px 32px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e5edf5;
+    z-index: 50;
+}
+
+.cg-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cg-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    background: #e8f1fb;
+    color: #095ba8;
+    border-radius: 12px;
+}
+
+.cg-header-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.cg-header h1 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #102d46;
+}
+
+.cg-header p {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #71859a;
+}
+
+.cg-header-logout {
+    display: none;
+}
+
+
+/* ========================================
+   DASHBOARD CONTENT
+======================================== */
+
+.cg-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+
+/* ========================================
+   GREETING
+======================================== */
+
+.cg-greeting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.cg-date {
+    font-size: 13px;
+    color: #71859a;
+    margin-bottom: 8px;
+}
+
+.cg-greeting h2 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.cg-greeting-subtitle {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #71859a;
+    line-height: 1.6;
+}
+
+.cg-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+
+    background: #0b395f;
+    border-radius: 50%;
+
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   DASHBOARD MESSAGES
+======================================== */
+
+.cg-message {
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.cg-message:empty {
+    display: none;
+}
+
+.cg-message.error {
+    padding: 14px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.cg-message.success {
+    padding: 14px;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.cg-message.warning {
+    padding: 14px;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+
+/* ========================================
+   ASSIGNED FERRY CARD
+======================================== */
+
+.cg-assignment-card {
+    padding: 26px;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #0b395f,
+        #095ba8
+    );
+
+    color: #ffffff;
+
+    box-shadow: 0 6px 20px rgba(11, 57, 95, 0.12);
+}
+
+.cg-card-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #d5e8fa;
+    margin-bottom: 20px;
+}
+
+.cg-empty-assignment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    padding: 12px 8px 20px;
+}
+
+.cg-empty-assignment svg {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+    color: #d5e8fa;
+}
+
+.cg-empty-assignment h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.cg-empty-assignment p {
+    max-width: 360px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #d5e8fa;
+}
+
+.cg-ferry-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.cg-ferry-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+}
+
+.cg-ferry-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.cg-ferry-info h3 {
+    font-size: 26px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.cg-ferry-info p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #d5e8fa;
+}
+
+.cg-assignment-divider {
+    height: 1px;
+    margin: 22px 0;
+    background: rgba(255, 255, 255, 0.20);
+}
+
+.cg-route-info p {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.cg-route-info span {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #d5e8fa;
+}
+
+
+/* ========================================
+   GENERAL DASHBOARD CARDS
+======================================== */
+
+.cg-card {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e5edf5;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(16, 45, 70, 0.03);
+}
+
+.cg-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.cg-card-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 17px;
+    font-weight: 600;
+    color: #102d46;
+}
+
+.cg-card-header h3 svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    color: #095ba8;
+}
+
+.cg-divider {
+    height: 1px;
+    background: #e5edf5;
+    margin: 18px 0;
+}
+
+
+/* ========================================
+   TRIP SELECTOR
+======================================== */
+
+.cg-trip-selector label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #71859a;
+}
+
+.cg-trip-selector select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+    background: #ffffff;
+
+    color: #102d46;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cg-trip-selector select:focus {
+    outline: 2px solid #438fe5;
+    outline-offset: 2px;
+}
+
+.cg-trip-selector select:disabled {
+    background: #f1f5f8;
+    color: #71859a;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   INFORMATION ROWS
+======================================== */
+
+.cg-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    min-height: 44px;
+    padding: 10px 0;
+
+    border-bottom: 1px solid #edf2f7;
+}
+
+.cg-info-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.cg-info-row > span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    color: #71859a;
+}
+
+.cg-info-row svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.cg-info-row strong {
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #102d46;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   STATUS BADGES
+======================================== */
+
+.cg-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 12px;
+    border-radius: 20px;
+
+    background: #edf2f7;
+    color: #64748b;
+
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cg-status-badge.scheduled {
+    background: #e8f1fb;
+    color: #095ba8;
+}
+
+.cg-status-badge.boarding,
+.cg-status-badge.connecting,
+.cg-status-badge.delayed,
+.cg-status-badge.stale {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.cg-status-badge.in-transit,
+.cg-status-badge.active,
+.cg-status-badge.completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.cg-status-badge.cancelled,
+.cg-status-badge.error,
+.cg-status-badge.signal-lost {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* ========================================
+   TRIP CONTROL BUTTONS
+======================================== */
+
+.cg-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 56px;
+    padding: 16px 20px;
+
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.cg-button svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+}
+
+.cg-button-primary {
+    background: #095ba8;
+    border: 1px solid #095ba8;
+    color: #ffffff;
+}
+
+.cg-button-primary:not(:disabled):hover {
+    background: #0b395f;
+}
+
+.cg-button-danger {
+    background: #ffffff;
+    border: 1px solid #dc2626;
+    color: #dc2626;
+}
+
+.cg-button-danger:not(:disabled):hover {
+    background: #fef2f2;
+}
+
+.cg-button:not(:disabled):active {
+    transform: scale(0.99);
+}
+
+.cg-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   GPS TRACKING PANEL
+======================================== */
+
+.cg-gps-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 14px;
+    background: #edf5fc;
+    border-radius: 10px;
+}
+
+.cg-gps-notice svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: #095ba8;
+}
+
+.cg-gps-notice p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #0b395f;
+}
+
+.cg-gps-card .cg-info-row strong {
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   GPS REMINDER
+======================================== */
+
+.cg-reminder {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 16px;
+    background: #e8f1fb;
+    border: 1px solid #d5e5f5;
+    border-radius: 12px;
+}
+
+.cg-reminder svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    color: #095ba8;
+}
+
+.cg-reminder p {
+    color: #0b395f;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.cg-footer {
+    padding: 10px 0;
+    text-align: center;
+    font-size: 11px;
+    color: #71859a;
+}
+
+
+/* ========================================
+   MOBILE BOTTOM NAVIGATION
+======================================== */
+
+.cg-bottom-nav {
+    display: none;
+}
+
+
+/* ========================================
+   LOADING ANIMATION
+======================================== */
+
+.cg-loading-spinner {
+    animation: cg-spin 0.8s linear infinite;
+}
+
+@keyframes cg-spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.cg-layout button:focus-visible,
+.cg-layout a:focus-visible {
+    outline: 3px solid #438fe5;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .cg-sidebar {
+        width: 220px;
+        padding: 24px 16px;
+    }
+
+    .cg-main {
+        margin-left: 220px;
+    }
+
+    .cg-content {
+        padding: 24px;
+    }
+
+    .cg-header {
+        padding: 18px 24px;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+
+    .cg-sidebar {
+        display: none;
+    }
+
+    .cg-main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .cg-header {
+        min-height: 72px;
+        padding: 14px 16px;
+        gap: 10px;
+    }
+
+    .cg-header-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+    }
+
+    .cg-header-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .cg-header h1 {
+        font-size: 15px;
+    }
+
+    .cg-header p {
+        font-size: 11px;
+    }
+
+    .cg-header-logout {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+
+        border: none;
+        border-radius: 10px;
+        background: #f1f5f8;
+        color: #71859a;
+        cursor: pointer;
+    }
+
+    .cg-header-logout svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .cg-content {
+        gap: 16px;
+        padding: 20px 16px;
+        padding-bottom:
+            calc(100px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .cg-greeting h2 {
+        font-size: 22px;
+    }
+
+    .cg-date {
+        font-size: 12px;
+    }
+
+    .cg-greeting-subtitle {
+        font-size: 12px;
+    }
+
+    .cg-avatar {
+        width: 44px;
+        height: 44px;
+        font-size: 14px;
+    }
+
+    .cg-assignment-card {
+        padding: 22px 20px;
+        border-radius: 16px;
+    }
+
+    .cg-ferry-info h3 {
+        font-size: 23px;
+    }
+
+    .cg-ferry-icon {
+        width: 54px;
+        height: 54px;
+    }
+
+    .cg-card {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .cg-card-header h3 {
+        font-size: 16px;
+    }
+
+    .cg-trip-selector select {
+        font-size: 16px;
+    }
+
+    .cg-button {
+        min-height: 54px;
+        font-size: 14px;
+    }
+
+    .cg-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+
+        padding: 10px 8px;
+        padding-bottom:
+            calc(10px + env(safe-area-inset-bottom, 0px));
+
+        background: #ffffff;
+        border-top: 1px solid #d5e0eb;
+
+        box-shadow: 0 -4px 16px rgba(16, 45, 70, 0.04);
+        z-index: 100;
+    }
+
+    .cg-bottom-item {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+
+        min-height: 48px;
+        padding: 6px 4px;
+
+        background: transparent;
+        border: none;
+
+        font-family: inherit;
+        font-size: 10px;
+        font-weight: 500;
+        color: #71859a;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .cg-bottom-item svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .cg-bottom-item.active {
+        color: #095ba8;
+        font-weight: 600;
+    }
+
+    .cg-bottom-item:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+
+}
+
+
+/* ========================================
+   SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 375px) {
+
+    .cg-content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .cg-header {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .cg-header h1 {
+        font-size: 14px;
+    }
+
+    .cg-greeting h2 {
+        font-size: 20px;
+    }
+
+    .cg-card {
+        padding: 16px;
+    }
+
+    .cg-info-row strong {
+        font-size: 12px;
+    }
+
+    .cg-info-row > span:first-child {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cg-layout * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

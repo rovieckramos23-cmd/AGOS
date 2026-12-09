@@ -1,0 +1,654 @@
+
+/* ========================================
+   AGOS REGISTRATION PAGE
+======================================== */
+
+.register-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    background: var(--white);
+}
+
+
+/* ========================================
+   REGISTRATION BACKGROUND
+======================================== */
+
+.register-banner {
+    display: none;
+}
+
+
+/* ========================================
+   REGISTRATION PANEL
+======================================== */
+
+.register-panel {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ========================================
+   REGISTRATION HEADER
+======================================== */
+
+.register-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 65px;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.register-header h2 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.register-back {
+    position: absolute;
+    left: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--primary);
+    transition: all 0.25s ease;
+}
+
+.register-back svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ========================================
+   REGISTRATION CONTAINER
+======================================== */
+
+.register-container {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    padding: 28px 24px 40px;
+}
+
+.register-logo {
+    display: block;
+    width: 150px;
+    height: auto;
+    margin: 0 auto 12px;
+    transition: transform 0.25s ease;
+}
+
+.register-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+
+/* ========================================
+   REGISTRATION FIELDS
+======================================== */
+
+.register-field {
+    margin-bottom: 16px;
+}
+
+.register-field > label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: var(--text);
+    margin-bottom: 7px;
+}
+
+.register-field .login-input {
+    margin-bottom: 0;
+}
+
+.register-field .login-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 0;
+    font-size: 13px;
+}
+
+.register-field .login-input input::placeholder {
+    color: var(--muted);
+}
+
+.password-hint {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+
+/* ========================================
+   TERMS AND CONDITIONS CHECKBOX
+======================================== */
+
+.register-terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 20px 0;
+}
+
+.register-terms input {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.register-terms label {
+    cursor: pointer;
+}
+
+.register-terms > div {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* ========================================
+   CLICKABLE POLICY LINKS
+======================================== */
+
+.policy-link {
+    display: inline;
+    width: auto;
+    min-height: 0;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+
+    font: inherit;
+    font-weight: 600;
+    color: var(--primary);
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.policy-link:hover {
+    color: var(--primary-dark);
+}
+
+.policy-link:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   REGISTRATION BUTTON
+======================================== */
+
+.register-container .btn {
+    width: 100%;
+    min-height: 48px;
+}
+
+.register-container .btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* ========================================
+   VALIDATION MESSAGE
+======================================== */
+
+#registerMessage {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#registerMessage:not(:empty) {
+    margin-bottom: 14px;
+}
+
+#registerMessage.error {
+    color: var(--danger);
+}
+
+#registerMessage.success {
+    color: var(--success);
+}
+
+
+/* ========================================
+   POLICY MODAL
+======================================== */
+
+.policy-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: calc(100% - 32px);
+    max-width: 580px;
+
+    max-height: 85vh;
+    max-height: 85dvh;
+
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+
+    background: #FFFFFF;
+    color: #102D46;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+
+/* HIDE CLOSED MODALS */
+
+.policy-modal:not([open]) {
+    display: none;
+}
+
+
+/* DISPLAY OPEN MODALS */
+
+.policy-modal[open] {
+    display: flex;
+    flex-direction: column;
+    animation: policyAppear 0.25s ease;
+}
+
+
+/* BACKGROUND OVERLAY */
+
+.policy-modal::backdrop {
+    background: rgba(10, 25, 45, 0.60);
+    backdrop-filter: blur(4px);
+}
+
+
+/* ========================================
+   MODAL HEADER
+======================================== */
+
+.policy-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 12px;
+
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.policy-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0B395F;
+}
+
+.policy-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+
+    color: #71859A;
+    font-size: 26px;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.policy-close:hover {
+    background: #EAF3FF;
+    color: var(--primary);
+}
+
+
+/* ========================================
+   MODAL CONTENT
+======================================== */
+
+.policy-body {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+
+    flex: 1 1 auto;
+    min-height: 0;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: 24px;
+
+    background: #FFFFFF;
+    color: #526D82;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.policy-body h3 {
+    display: block;
+    color: #0B395F;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 20px 0 8px;
+}
+
+.policy-body p {
+    display: block;
+    color: #526D82;
+    margin-bottom: 12px;
+}
+
+.policy-body ul {
+    display: block;
+    list-style: disc;
+    padding-left: 22px;
+    margin: 12px 0;
+}
+
+.policy-body li {
+    display: list-item;
+    margin-bottom: 6px;
+}
+
+
+/* ========================================
+   MODAL FOOTER
+======================================== */
+
+.policy-footer {
+    flex-shrink: 0;
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    background: #FFFFFF;
+}
+
+.policy-footer .btn {
+    width: 100%;
+    min-height: 44px;
+}
+
+
+/* ========================================
+   MODAL SCROLLBAR
+======================================== */
+
+.policy-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.policy-body::-webkit-scrollbar-track {
+    background: #F1F5F8;
+}
+
+.policy-body::-webkit-scrollbar-thumb {
+    background: #B6C7D8;
+    border-radius: 10px;
+}
+
+.policy-body::-webkit-scrollbar-thumb:hover {
+    background: #71859A;
+}
+
+
+/* ========================================
+   MODAL ANIMATION
+======================================== */
+
+@keyframes policyAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* ========================================
+   REGISTRATION HOVER EFFECTS
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .register-logo:hover {
+        transform: scale(1.06);
+    }
+
+    .register-back:hover {
+        background: var(--primary);
+        color: var(--white);
+        transform: translateX(-3px);
+    }
+
+}
+
+.register-back:active {
+    transform: scale(0.92);
+}
+
+.register-back:focus-visible,
+.policy-close:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 767px) {
+
+    .register-container {
+        padding: 24px 20px 32px;
+    }
+
+    .register-logo {
+        width: 140px;
+    }
+
+    .policy-modal {
+        width: calc(100% - 24px);
+        max-height: 85dvh;
+    }
+
+    .policy-header {
+        padding: 16px;
+    }
+
+    .policy-header h2 {
+        font-size: 17px;
+    }
+
+    .policy-body {
+        padding: 18px;
+        font-size: 13px;
+    }
+
+    .policy-footer {
+        padding: 14px 18px;
+    }
+
+}
+
+
+/* ========================================
+   DESKTOP RESPONSIVENESS
+======================================== */
+
+@media (min-width: 768px) {
+
+    .register-banner {
+        display: flex;
+        align-items: flex-end;
+        width: 55%;
+        min-height: 100dvh;
+        padding: 40px;
+
+        background-color: #526D82;
+        background-image:
+            url('../assets/images/ferry-background.jpg');
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .register-banner .tagline {
+        margin-bottom: 0;
+    }
+
+    .register-panel {
+        width: 45%;
+    }
+
+    .register-container {
+        padding: 32px 35px;
+    }
+
+    .register-logo {
+        width: 170px;
+    }
+
+    .register-header {
+        min-height: 75px;
+    }
+
+    .register-field .login-input input {
+        padding: 16px 0;
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .register-logo,
+    .register-back,
+    .policy-link,
+    .policy-close {
+        transition: none;
+        transform: none !important;
+    }
+
+    .policy-modal[open] {
+        animation: none;
+    }
+
+}
+
+/* ========================================
+   SUPABASE REGISTRATION LOADING STATE
+======================================== */
+
+#registerForm button[type="submit"]:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.loading-spinner {
+    width: 18px;
+    height: 18px;
+    animation: registerSpin 0.8s linear infinite;
+}
+
+@keyframes registerSpin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* REGISTRATION MESSAGE */
+
+#registerMessage.success {
+    color: #15803D;
+    background: #E8F7EE;
+    border: 1px solid #BBE5C8;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#registerMessage.error {
+    color: #DC2626;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#registerMessage:empty {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .loading-spinner {
+        animation: none;
+    }
+
+}

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AGOS | Passenger Dashboard</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="../assets/logos/agos-logo.png">
+
+    <link rel="stylesheet" href="../css/global.css">
+
+    <link rel="stylesheet" href="../css/passenger.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+
+</head>
+
+<body class="passenger-page">
+
+    <div class="dashboard-layout" data-protected hidden>
+
+        <!-- DESKTOP SIDEBAR -->
+
+        <aside class="dashboard-sidebar">
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="../assets/logos/agos-logo.png"
+                    alt="AGOS"
+                    class="sidebar-logo"
+                >
+
+                <p>Pasig River Ferry Service</p>
+
+            </div>
+
+            <nav class="sidebar-nav"
+                 aria-label="Desktop navigation">
+
+                <!-- HOME -->
+
+                <a href="dashboard.html"
+                   class="nav-link active"
+                   aria-current="page">
+
+                    <i data-lucide="house"></i>
+
+                    <span>Home</span>
+
+                </a>
+
+                <!-- SCHEDULES -->
+
+                <a href="schedules.html"
+                   class="nav-link">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span>Schedules</span>
+
+                </a>
+
+                <!-- LIVE TRACKING -->
+
+                <a href="tracking.html"
+                   class="nav-link">
+
+                    <i data-lucide="map-pin"></i>
+
+                    <span>Live Tracking</span>
+
+                </a>
+
+                <!-- ANNOUNCEMENTS -->
+
+                <a href="announcements.html"
+                        class="nav-link">
+
+                    <i data-lucide="bell"></i>
+
+                    <span>Announcements</span>
+
+                </a>
+
+                <!-- MY BOOKING -->
+
+                <a href="bookings.html" class="nav-link">
+
+                    <i data-lucide="ticket"></i>
+
+                    <span>My Booking</span>
+
+                </a>
+
+                <!-- ACCOUNT -->
+
+                <a href="account.html" class="nav-link">
+
+                    <i data-lucide="user-round"></i>
+
+                    <span>Account</span>
+
+                </a>
+
+            </nav>
+
+            <!-- LOGOUT -->
+
+            <button type="button"
+                    class="sidebar-logout"
+                    data-logout>
+
+                <i data-lucide="log-out"></i>
+
+                <span>Logout</span>
+
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN DASHBOARD -->
+
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+
+            <header class="dashboard-header">
+
+                <div class="dashboard-heading">
+
+                    <div class="header-icon">
+
+                        <i data-lucide="ship"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h1>Dashboard</h1>
+
+                        <p>Pasig River Ferry Service</p>
+
+                    </div>
+
+                </div>
+
+                <a href="announcements.html"
+                        class="notification-button"
+                        aria-label="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                </a>
+
+            </header>
+
+
+            <!-- DASHBOARD CONTENT -->
+
+            <div class="dashboard-content">
+
+                <!-- PASSENGER GREETING -->
+
+                <section class="greeting-section">
+
+                    <div>
+
+                        <p id="currentDate"
+                           class="current-date">
+                        </p>
+
+                        <h2 id="passengerGreeting">
+
+                            Welcome, Passenger
+
+                        </h2>
+
+                    </div>
+
+                    <div class="passenger-avatar"
+                         id="passengerAvatar">
+
+                        P
+
+                    </div>
+
+                </section>
+
+
+                <!-- NEW RESERVATION -->
+
+                <a href="schedules.html"
+                   class="new-reservation-button"
+                   id="newReservationButton">
+
+                    <span>New Reservation</span>
+
+                    <i data-lucide="plus"></i>
+
+                </a>
+
+
+                <!-- UPCOMING TRIP -->
+
+                <section class="next-trip-card">
+
+                    <div class="next-trip-header">
+
+                        <h3>YOUR NEXT TRIP</h3>
+
+                    </div>
+
+
+                    <!-- EMPTY BOOKING STATE -->
+
+                    <div id="emptyTrip"
+                         class="empty-trip">
+
+                        <div class="empty-trip-icon">
+
+                            <i data-lucide="ticket"></i>
+
+                        </div>
+
+                        <h4>No upcoming reservation</h4>
+
+                        <p>
+                            Your next ferry trip will
+                            appear here once you have
+                            a confirmed reservation.
+                        </p>
+
+                    </div>
+
+
+                    <!-- ACTIVE BOOKING STATE -->
+
+                    <div id="activeTrip" hidden>
+
+                        <div class="trip-status"
+                             id="tripStatus">
+                        </div>
+
+                        <div class="trip-details">
+
+                            <i data-lucide="map-pin"></i>
+
+                            <div class="trip-terminal">
+
+                                <h4 id="tripTerminal"></h4>
+
+                                <p>Boarding terminal</p>
+
+                            </div>
+
+                            <span id="tripTime"></span>
+
+                        </div>
+
+                        <div class="trip-footer">
+
+                            <p id="tripSummary"></p>
+
+                            <button type="button"
+                                    class="view-ticket-button"
+                                    id="viewTicketButton"
+                                    disabled>
+
+                                View ticket
+
+                                <i data-lucide="arrow-up-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <section class="quick-actions"
+                         aria-label="Passenger services">
+
+                    <!-- TRACK FERRY -->
+
+                    <a href="tracking.html"
+                       class="quick-action-card">
+
+                        <div class="action-icon">
+
+                            <i data-lucide="navigation"></i>
+
+                        </div>
+
+                        <h3>Track Ferry</h3>
+
+                        <p>See live ferry location</p>
+
+                    </a>
+
+
+                    <!-- ANNOUNCEMENTS -->
+
+                    <a href="announcements.html"
+                            class="quick-action-card">
+
+                        <div class="action-icon">
+
+                            <i data-lucide="bell"></i>
+
+                        </div>
+
+                        <h3>Announcements</h3>
+
+                        <p>View ferry service updates</p>
+
+                    </a>
+
+
+                    <!-- SCHEDULES -->
+
+                    <a href="schedules.html"
+                       class="quick-action-card">
+
+                        <div class="action-icon">
+
+                            <i data-lucide="calendar-days"></i>
+
+                        </div>
+
+                        <h3>Schedules</h3>
+
+                        <p>Check seat availability</p>
+
+                    </a>
+
+
+                    <!-- MY BOOKING -->
+
+                    <a href="bookings.html" class="quick-action-card">
+
+                        <div class="action-icon">
+
+                            <i data-lucide="ticket"></i>
+
+                        </div>
+
+                        <h3>My Booking</h3>
+
+                        <p>Your trips and tickets</p>
+
+                    </a>
+
+                </section>
+
+
+                <!-- TEMPORARY MOBILE LOGOUT -->
+
+                <button type="button"
+                        class="mobile-logout"
+                        data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </main>
+
+
+        <!-- MOBILE BOTTOM NAVIGATION -->
+
+        <nav class="bottom-navigation"
+             aria-label="Mobile navigation">
+
+            <!-- HOME -->
+
+            <a href="dashboard.html"
+               class="bottom-nav-item active"
+               aria-current="page">
+
+                <i data-lucide="house"></i>
+
+                <span>Home</span>
+
+            </a>
+
+            <!-- SCHEDULES -->
+
+            <a href="schedules.html"
+               class="bottom-nav-item">
+
+                <i data-lucide="calendar-days"></i>
+
+                <span>Schedules</span>
+
+            </a>
+
+            <!-- ANNOUNCEMENTS -->
+
+            <a href="announcements.html"
+                    class="bottom-nav-item">
+
+                <i data-lucide="bell"></i>
+
+                <span>Announcement</span>
+
+            </a>
+
+            <!-- MY BOOKING -->
+
+            <a href="bookings.html" class="bottom-nav-item">
+
+                <i data-lucide="ticket"></i>
+
+                <span>My Booking</span>
+
+            </a>
+
+            <!-- ACCOUNT -->
+
+            <a href="account.html" class="bottom-nav-item">
+
+                <i data-lucide="user-round"></i>
+
+                <span>Account</span>
+
+            </a>
+
+        </nav>
+
+    </div>
+
+
+    <!-- SUPABASE LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- SUPABASE CONFIGURATION -->
+
+    <script src="../js/supabase.js"></script>
+
+
+    <!-- AUTHENTICATION GUARD -->
+
+    <script src="../js/auth-guard.js"></script>
+
+
+    <!-- DASHBOARD FUNCTIONALITY -->
+
+    <script src="../js/dashboard.js"></script>
+
+
+    <!-- LOGOUT FUNCTIONALITY -->
+
+    <script src="../js/logout.js"></script>
+
+
+    <!-- INITIALIZE ICONS -->
+
+    <script>
+
+        if (window.lucide) {
+
+            lucide.createIcons();
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AGOS | Announcements</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="../assets/logos/agos-logo.png">
+
+    <link rel="stylesheet" href="../css/global.css">
+
+    <link rel="stylesheet" href="../css/passenger.css">
+
+    <link rel="stylesheet" href="../css/announcements.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+
+</head>
+
+<body class="passenger-page announcements-page">
+
+    <div class="dashboard-layout" data-protected hidden>
+
+        <!-- ========================================
+             DESKTOP SIDEBAR
+        ========================================= -->
+
+        <aside class="dashboard-sidebar">
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="../assets/logos/agos-logo.png"
+                    alt="AGOS"
+                    class="sidebar-logo"
+                >
+
+                <p>Pasig River Ferry Service</p>
+
+            </div>
+
+            <nav class="sidebar-nav"
+                 aria-label="Desktop navigation">
+
+                <!-- HOME -->
+
+                <a href="dashboard.html"
+                   class="nav-link">
+
+                    <i data-lucide="house"></i>
+
+                    <span>Home</span>
+
+                </a>
+
+                <!-- SCHEDULES -->
+
+                <a href="schedules.html"
+                   class="nav-link">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span>Schedules</span>
+
+                </a>
+
+                <!-- LIVE TRACKING -->
+
+                <a href="tracking.html"
+                   class="nav-link">
+
+                    <i data-lucide="map-pin"></i>
+
+                    <span>Live Tracking</span>
+
+                </a>
+
+                <!-- ANNOUNCEMENTS -->
+
+                <a href="announcements.html"
+                   class="nav-link active"
+                   aria-current="page">
+
+                    <i data-lucide="bell"></i>
+
+                    <span>Announcements</span>
+
+                </a>
+
+                <!-- MY BOOKING -->
+
+                <a href="bookings.html" class="nav-link">
+
+                    <i data-lucide="ticket"></i>
+
+                    <span>My Booking</span>
+
+                </a>
+
+                <!-- ACCOUNT -->
+
+                <a href="account.html" class="nav-link">
+
+                    <i data-lucide="user-round"></i>
+
+                    <span>Account</span>
+
+                </a>
+
+            </nav>
+
+            <!-- LOGOUT -->
+
+            <button type="button"
+                    class="sidebar-logout"
+                    data-logout>
+
+                <i data-lucide="log-out"></i>
+
+                <span>Logout</span>
+
+            </button>
+
+        </aside>
+
+
+        <!-- ========================================
+             MAIN CONTENT
+        ========================================= -->
+
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+
+            <header class="dashboard-header">
+
+                <div class="dashboard-heading">
+
+                    <div class="header-icon">
+
+                        <i data-lucide="bell"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h1>Announcements</h1>
+
+                        <p>Pasig River Ferry Service</p>
+
+                    </div>
+
+                </div>
+
+                <!-- REFRESH BUTTON -->
+
+                <button type="button"
+                        class="notification-button"
+                        id="refreshAnnouncements"
+                        aria-label="Refresh announcements"
+                        title="Refresh announcements"
+                        disabled>
+
+                    <i data-lucide="refresh-cw"></i>
+
+                </button>
+
+            </header>
+
+
+            <!-- ========================================
+                 ANNOUNCEMENTS CONTENT
+            ========================================= -->
+
+            <div class="dashboard-content announcements-content">
+
+                <!-- PAGE INTRODUCTION -->
+
+                <section class="announcements-intro">
+
+                    <h2>Service Updates</h2>
+
+                    <p>
+                        Stay informed about the latest ferry
+                        service announcements, schedule changes,
+                        delays, and important advisories.
+                    </p>
+
+                </section>
+
+
+                <!-- ========================================
+                     ANNOUNCEMENT STATISTICS
+                ========================================= -->
+
+                <section id="announcementDemoPanel" class="announcement-demo-panel" hidden>
+                    <h3>Demo Access Enabled</h3>
+                    <p id="announcementDemoStatus"></p>
+                    <div class="announcement-mode-switch" role="group" aria-label="Announcement feed">
+                        <button type="button" data-announcement-type="official" aria-pressed="true" disabled>Official</button>
+                        <button type="button" data-announcement-type="development" aria-pressed="false" disabled>Development</button>
+                    </div>
+                    <p id="announcementDemoNotice" role="status" hidden>Development feed: test data only, not official ferry advisories.</p>
+                </section>
+
+                <section class="announcement-statistics"
+                         aria-label="Announcement statistics">
+
+                    <!-- TOTAL -->
+
+                    <article class="announcement-stat-card">
+
+                        <div class="stat-icon stat-icon-total">
+
+                            <i data-lucide="megaphone"></i>
+
+                        </div>
+
+                        <div class="stat-details">
+
+                            <p>All Updates</p>
+
+                            <h3 id="totalAnnouncementCount">—</h3>
+
+                        </div>
+
+                    </article>
+
+                    <!-- URGENT -->
+
+                    <article class="announcement-stat-card">
+
+                        <div class="stat-icon stat-icon-urgent">
+
+                            <i data-lucide="circle-alert"></i>
+
+                        </div>
+
+                        <div class="stat-details">
+
+                            <p>Urgent</p>
+
+                            <h3 id="urgentAnnouncementCount">—</h3>
+
+                        </div>
+
+                    </article>
+
+                    <!-- IMPORTANT -->
+
+                    <article class="announcement-stat-card">
+
+                        <div class="stat-icon stat-icon-important">
+
+                            <i data-lucide="triangle-alert"></i>
+
+                        </div>
+
+                        <div class="stat-details">
+
+                            <p>Important</p>
+
+                            <h3 id="importantAnnouncementCount">—</h3>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ========================================
+                     CATEGORY FILTERS
+                ========================================= -->
+
+                <section class="announcement-filter-section">
+
+                    <h3>Categories</h3>
+
+                    <div class="announcement-filters"
+                         id="announcementFilters"
+                         role="group"
+                         aria-label="Filter announcements">
+
+                        <button type="button"
+                                class="announcement-filter active"
+                                data-category="all"
+                                aria-pressed="true"
+                                disabled>
+
+                            All
+
+                        </button>
+
+                        <button type="button"
+                                class="announcement-filter"
+                                data-category="general"
+                                aria-pressed="false"
+                                disabled>
+
+                            General
+
+                        </button>
+
+                        <button type="button"
+                                class="announcement-filter"
+                                data-category="delay"
+                                aria-pressed="false"
+                                disabled>
+
+                            Delay
+
+                        </button>
+
+                        <button type="button"
+                                class="announcement-filter"
+                                data-category="cancellation"
+                                aria-pressed="false"
+                                disabled>
+
+                            Cancellation
+
+                        </button>
+
+                        <button type="button"
+                                class="announcement-filter"
+                                data-category="schedule_update"
+                                aria-pressed="false"
+                                disabled>
+
+                            Schedule Update
+
+                        </button>
+
+                        <button type="button"
+                                class="announcement-filter"
+                                data-category="service_advisory"
+                                aria-pressed="false"
+                                disabled>
+
+                            Service Advisory
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ========================================
+                     ANNOUNCEMENT FEED
+                ========================================= -->
+
+                <section class="announcement-feed"
+                         aria-labelledby="announcementFeedTitle">
+
+                    <div class="announcement-feed-header">
+
+                        <h3 id="announcementFeedTitle">
+                            Latest Announcements
+                        </h3>
+
+                        <span id="announcementResultCount"
+                              aria-live="polite">
+                        </span>
+
+                    </div>
+
+
+                    <!-- LOADING STATE -->
+
+                    <div class="announcement-state"
+                         id="announcementLoading"
+                         role="status">
+
+                        <div class="announcement-state-icon">
+
+                            <i data-lucide="loader-circle"
+                               class="announcement-spinner"></i>
+
+                        </div>
+
+                        <h4>Loading announcements</h4>
+
+                        <p>
+                            Please wait while we retrieve
+                            the latest service updates.
+                        </p>
+
+                    </div>
+
+
+                    <!-- EMPTY STATE -->
+
+                    <div class="announcement-state"
+                         id="announcementEmpty"
+                         role="status"
+                         hidden>
+
+                        <div class="announcement-state-icon">
+
+                            <i data-lucide="bell-off"></i>
+
+                        </div>
+
+                        <h4>No announcements available</h4>
+
+                        <p id="announcementEmptyMessage">
+                            There are no published announcements
+                            at the moment. Please check again later.
+                        </p>
+
+                    </div>
+
+
+                    <!-- ERROR STATE -->
+
+                    <div class="announcement-state announcement-error"
+                         id="announcementError"
+                         hidden>
+
+                        <div class="announcement-state-icon">
+
+                            <i data-lucide="circle-alert"></i>
+
+                        </div>
+
+                        <h4>Unable to load announcements</h4>
+
+                        <p id="announcementErrorMessage"
+                           role="alert">
+                            Something went wrong.
+                            Please try again.
+                        </p>
+
+                        <button type="button"
+                                class="announcement-retry-button"
+                                id="retryAnnouncements"
+                                disabled>
+
+                            <i data-lucide="refresh-cw"></i>
+
+                            Try Again
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- DYNAMIC ANNOUNCEMENT CARDS -->
+
+                    <div class="announcement-list"
+                         id="announcementList"
+                         aria-busy="true"
+                         hidden>
+
+                        <!--
+                            Announcement cards will be generated
+                            dynamically by announcements.js.
+
+                            Only published announcements returned
+                            by the Supabase RPC will appear here.
+                        -->
+
+                    </div>
+
+
+                    <!-- PAGINATION -->
+
+                    <div class="announcement-pagination"
+                         id="announcementPagination"
+                         hidden>
+
+                        <button type="button"
+                                class="announcement-load-more"
+                                id="loadMoreAnnouncements"
+                                disabled>
+
+                            Load More Announcements
+
+                            <i data-lucide="chevron-down"></i>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- LAST REFRESH INFORMATION -->
+
+                <div class="announcement-last-updated"
+                     id="announcementLastUpdated"
+                     hidden>
+
+                    <i data-lucide="clock"></i>
+
+                    <span id="announcementLastUpdatedText"></span>
+
+                </div>
+
+
+                <!-- TEMPORARY MOBILE LOGOUT -->
+
+                <button type="button"
+                        class="mobile-logout"
+                        data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </main>
+
+
+        <!-- ========================================
+             MOBILE BOTTOM NAVIGATION
+        ========================================= -->
+
+        <nav class="bottom-navigation"
+             aria-label="Mobile navigation">
+
+            <!-- HOME -->
+
+            <a href="dashboard.html"
+               class="bottom-nav-item">
+
+                <i data-lucide="house"></i>
+
+                <span>Home</span>
+
+            </a>
+
+            <!-- SCHEDULES -->
+
+            <a href="schedules.html"
+               class="bottom-nav-item">
+
+                <i data-lucide="calendar-days"></i>
+
+                <span>Schedules</span>
+
+            </a>
+
+            <!-- ANNOUNCEMENTS -->
+
+            <a href="announcements.html"
+               class="bottom-nav-item active"
+               aria-current="page">
+
+                <i data-lucide="bell"></i>
+
+                <span>Announcement</span>
+
+            </a>
+
+            <!-- MY BOOKING -->
+
+            <a href="bookings.html" class="bottom-nav-item">
+
+                <i data-lucide="ticket"></i>
+
+                <span>My Booking</span>
+
+            </a>
+
+            <!-- ACCOUNT -->
+
+            <a href="account.html" class="bottom-nav-item">
+
+                <i data-lucide="user-round"></i>
+
+                <span>Account</span>
+
+            </a>
+
+        </nav>
+
+    </div>
+
+
+    <!-- ========================================
+         JAVASCRIPT DEPENDENCIES
+    ========================================= -->
+
+    <!-- SUPABASE LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- SUPABASE CONFIGURATION -->
+
+    <script src="../js/supabase.js"></script>
+
+    <!-- AUTHENTICATION GUARD -->
+
+    <script src="../js/auth-guard.js"></script>
+
+    <!-- ANNOUNCEMENTS FUNCTIONALITY -->
+
+    <script src="../js/announcements.js"></script>
+
+    <!-- LOGOUT FUNCTIONALITY -->
+
+    <script src="../js/logout.js"></script>
+
+    <!-- INITIALIZE ICONS -->
+
+    <script>
+
+        if (window.lucide) {
+
+            lucide.createIcons();
+
+        }
+
+    </script>
+
+</body>
+
+</html>

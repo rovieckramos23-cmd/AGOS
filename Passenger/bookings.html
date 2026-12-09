@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+
+    <title>My Bookings | AGOS</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="icon" type="image/png" href="../assets/logos/agos-logo.png">
+    <link rel="stylesheet" href="../css/passenger.css">
+    <link rel="stylesheet" href="../css/bookings.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="passenger-page bookings-page">
+
+    <div class="dashboard-layout bookings-layout" data-protected hidden>
+
+        <!-- DESKTOP SIDEBAR -->
+
+        <aside class="dashboard-sidebar">
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="../assets/logos/agos-logo.png"
+                    alt="AGOS"
+                    class="sidebar-logo"
+                >
+
+                <p>Pasig River Ferry Service</p>
+
+            </div>
+
+            <nav class="sidebar-nav"
+                 aria-label="Desktop navigation">
+
+                <!-- HOME -->
+
+                <a href="dashboard.html"
+                   class="nav-link">
+
+                    <i data-lucide="house"></i>
+
+                    <span>Home</span>
+
+                </a>
+
+                <!-- SCHEDULES -->
+
+                <a href="schedules.html"
+                   class="nav-link">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span>Schedules</span>
+
+                </a>
+
+                <!-- LIVE TRACKING -->
+
+                <a href="tracking.html"
+                   class="nav-link">
+
+                    <i data-lucide="map-pin"></i>
+
+                    <span>Live Tracking</span>
+
+                </a>
+
+                <!-- ANNOUNCEMENTS -->
+
+                <a href="announcements.html"
+                   class="nav-link">
+
+                    <i data-lucide="bell"></i>
+
+                    <span>Announcements</span>
+
+                </a>
+
+                <!-- MY BOOKING -->
+
+                <a href="bookings.html"
+                   class="nav-link active"
+                   aria-current="page">
+
+                    <i data-lucide="ticket"></i>
+
+                    <span>My Booking</span>
+
+                </a>
+
+                <!-- ACCOUNT -->
+
+                <a href="account.html"
+                   class="nav-link">
+
+                    <i data-lucide="user-round"></i>
+
+                    <span>Account</span>
+
+                </a>
+
+            </nav>
+
+            <!-- LOGOUT -->
+
+            <button type="button"
+                    class="sidebar-logout"
+                    data-logout>
+
+                <i data-lucide="log-out"></i>
+
+                <span>Logout</span>
+
+            </button>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="dashboard-main bookings-main">
+
+            <!-- HEADER -->
+
+            <header class="bookings-header">
+
+                <a href="dashboard.html"
+                   class="back-button"
+                   aria-label="Back to dashboard">
+
+                    <i data-lucide="arrow-left"></i>
+
+                </a>
+
+                <div>
+
+                    <h1>My Bookings</h1>
+
+                    <p>Your ticket to the river</p>
+
+                </div>
+
+                <button type="button"
+                        id="refreshBookingsButton"
+                        aria-label="Refresh bookings">
+
+                    <i data-lucide="refresh-cw"></i>
+
+                </button>
+
+            </header>
+
+            <!-- BOOKINGS CONTENT -->
+
+            <div class="bookings-container">
+
+                <!-- BOOKING TABS -->
+
+                <div class="booking-tabs"
+                     role="tablist"
+                     aria-label="Booking categories">
+
+                    <button id="upcomingTab"
+                            type="button"
+                            role="tab"
+                            aria-selected="true"
+                            aria-controls="bookingPanel">
+
+                        Upcoming
+
+                    </button>
+
+                    <button id="historyTab"
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="bookingPanel"
+                            tabindex="-1">
+
+                        Past trips
+
+                    </button>
+
+                </div>
+
+                <!-- BOOKING MESSAGE -->
+
+                <p id="bookingMessage"
+                   role="status"
+                   aria-live="polite"
+                   hidden>
+                </p>
+
+                <!-- BOOKING PANEL -->
+
+                <section id="bookingPanel"
+                         role="tabpanel"
+                         aria-labelledby="upcomingTab">
+
+                    <!-- LOADING STATE -->
+
+                    <div id="bookingLoading"
+                         role="status">
+
+                        <span class="loading-spinner"></span>
+
+                        <h2>Loading your bookings</h2>
+
+                        <p>
+                            Please wait while we retrieve
+                            your reservations.
+                        </p>
+
+                    </div>
+
+                    <!-- ERROR STATE -->
+
+                    <div id="bookingError" hidden>
+
+                        <i data-lucide="circle-alert"></i>
+
+                        <h2>Unable to load bookings</h2>
+
+                        <p id="bookingErrorMessage"></p>
+
+                        <button id="retryBookingsButton"
+                                type="button">
+
+                            Try Again
+
+                        </button>
+
+                    </div>
+
+                    <!-- EMPTY STATE -->
+
+                    <div id="bookingEmpty" hidden>
+
+                        <i data-lucide="ticket"></i>
+
+                        <h2 id="bookingEmptyTitle">
+                            No upcoming bookings
+                        </h2>
+
+                        <p id="bookingEmptyMessage">
+                            Your reservations will appear here.
+                        </p>
+
+                        <a href="schedules.html">
+                            View Schedules
+                        </a>
+
+                    </div>
+
+                    <!-- DYNAMIC BOOKING LIST -->
+
+                    <div id="bookingList"
+                         aria-live="polite"
+                         hidden>
+                    </div>
+
+                </section>
+
+                <!-- LAST UPDATED -->
+
+                <p id="bookingsLastUpdated"
+                   class="bookings-last-updated">
+                </p>
+
+            </div>
+
+        </main>
+
+        <!-- MOBILE BOTTOM NAVIGATION -->
+
+        <nav class="bottom-navigation"
+             aria-label="Mobile navigation">
+
+            <!-- HOME -->
+
+            <a href="dashboard.html"
+               class="bottom-nav-item">
+
+                <i data-lucide="house"></i>
+
+                <span>Home</span>
+
+            </a>
+
+            <!-- SCHEDULES -->
+
+            <a href="schedules.html"
+               class="bottom-nav-item">
+
+                <i data-lucide="calendar-days"></i>
+
+                <span>Schedules</span>
+
+            </a>
+
+            <!-- ANNOUNCEMENTS -->
+
+            <a href="announcements.html"
+               class="bottom-nav-item">
+
+                <i data-lucide="bell"></i>
+
+                <span>Announcement</span>
+
+            </a>
+
+            <!-- MY BOOKING -->
+
+            <a href="bookings.html"
+               class="bottom-nav-item active"
+               aria-current="page">
+
+                <i data-lucide="ticket"></i>
+
+                <span>My Booking</span>
+
+            </a>
+
+            <!-- ACCOUNT -->
+
+            <a href="account.html"
+               class="bottom-nav-item">
+
+                <i data-lucide="user-round"></i>
+
+                <span>Account</span>
+
+            </a>
+
+        </nav>
+
+    </div>
+
+    <!-- BOOKING CARD TEMPLATE -->
+
+    <template id="bookingCardTemplate">
+
+        <article class="booking-card">
+
+            <!-- BOOKING STATUS -->
+
+            <div class="booking-status-banner">
+
+                <i data-lucide="circle-check"></i>
+
+                <div>
+
+                    <h2 data-field="statusTitle"></h2>
+
+                    <p data-field="statusDescription"></p>
+
+                </div>
+
+            </div>
+
+            <!-- BOARDING TICKET -->
+
+            <div class="boarding-ticket">
+
+                <header class="boarding-ticket-header">
+
+                    <i data-lucide="ship"></i>
+
+                    <div>
+
+                        <h3 data-field="ferryName"></h3>
+
+                        <p>BOARDING TICKET</p>
+
+                    </div>
+
+                    <span class="booking-status"
+                          data-field="statusLabel">
+                    </span>
+
+                    <button type="button"
+                            data-action="menu"
+                            aria-label="Booking options"
+                            aria-expanded="false">
+
+                        <i data-lucide="ellipsis"></i>
+
+                    </button>
+
+                </header>
+
+                <!-- BOOKING OPTIONS -->
+
+                <div class="booking-options" hidden>
+
+                    <button type="button"
+                            data-action="view-ticket"
+                            hidden>
+
+                        View E-Ticket
+
+                    </button>
+
+                    <button type="button"
+                            data-action="cancel"
+                            hidden>
+
+                        Cancel Reservation
+
+                    </button>
+
+                </div>
+
+                <!-- TICKET BODY -->
+
+                <div class="boarding-ticket-body">
+
+                    <div class="booking-date-row">
+
+                        <strong data-field="tripDate"></strong>
+
+                        <span data-field="ferryCode"></span>
+
+                    </div>
+
+                    <!-- TRIP ROUTE -->
+
+                    <div class="booking-route">
+
+                        <div class="booking-stop origin">
+
+                            <div>
+
+                                <h3 data-field="origin"></h3>
+
+                                <p>Boarding terminal</p>
+
+                            </div>
+
+                            <strong data-field="departure"></strong>
+
+                        </div>
+
+                        <div class="booking-stop destination">
+
+                            <div>
+
+                                <h3 data-field="destination"></h3>
+
+                                <p>Arrival terminal</p>
+
+                            </div>
+
+                            <strong data-field="arrival"></strong>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PASSENGER INFORMATION -->
+
+                    <div class="booking-passenger-row">
+
+                        <div>
+
+                            <span>PASSENGER</span>
+
+                            <p data-field="passengerName">—</p>
+
+                        </div>
+
+                        <div>
+
+                            <span>Number of Seat/s</span>
+
+                            <p data-field="passengerCount">—</p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- QR TICKET -->
+
+                    <section class="booking-qr-section">
+
+                        <div class="booking-qr"
+                             data-field="qrCode"
+                             role="img"
+                             aria-label="Reservation QR code"
+                             hidden>
+                        </div>
+
+                        <p data-field="qrUnavailable">
+                            Verifying ticket availability…
+                        </p>
+
+                        <strong data-field="ticketNumber"></strong>
+
+                        <p data-field="qrInstruction"></p>
+
+                    </section>
+
+                    <!-- CHECK-IN DEADLINE -->
+
+                    <div class="booking-deadline" hidden>
+
+                        <i data-lucide="clock"></i>
+
+                        <div>
+
+                            <strong>Check-in deadline</strong>
+
+                            <p data-field="deadline"></p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SAVE TICKET -->
+
+                    <button class="save-ticket-button"
+                            type="button"
+                            data-action="save"
+                            hidden>
+
+                        Save Ticket
+
+                        <i data-lucide="download"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </template>
+
+    <!-- CANCELLATION DIALOG -->
+
+    <dialog id="cancelBookingDialog">
+
+        <form id="cancelBookingForm">
+
+            <h2>Cancel reservation?</h2>
+
+            <p>
+                Your QR ticket will be revoked and your reserved
+                capacity released. This action cannot be undone.
+            </p>
+
+            <label for="cancellationReason">
+                Reason (optional)
+            </label>
+
+            <textarea id="cancellationReason"
+                      maxlength="500"
+                      rows="3">
+            </textarea>
+
+            <p id="cancellationMessage"
+               role="status"
+               aria-live="polite">
+            </p>
+
+            <button type="button"
+                    id="keepBookingButton">
+
+                Keep Reservation
+
+            </button>
+
+            <button type="submit"
+                    id="confirmCancelButton">
+
+                Cancel Reservation
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+    <!-- SUPABASE LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- SUPABASE CONFIGURATION -->
+
+    <script src="../js/supabase.js"></script>
+
+    <!-- AUTHENTICATION GUARD -->
+
+    <script src="../js/auth-guard.js"></script>
+
+    <!-- QR CODE LIBRARY -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- LOGOUT FUNCTIONALITY -->
+
+    <script src="../js/logout.js"></script>
+
+    <!-- BOOKINGS FUNCTIONALITY -->
+
+    <script src="../js/bookings.js"></script>
+
+    <!-- INITIALIZE ICONS -->
+
+    <script>
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    </script>
+
+</body>
+</html>

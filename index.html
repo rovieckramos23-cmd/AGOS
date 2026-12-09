@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGOS | Welcome</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/welcome.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <main class="welcome-page">
+        <header class="welcome-header">
+            <img src="assets/logos/agos-logo.png" alt="AGOS" class="agos-logo">
+        </header>
+        <section class="welcome-hero">
+            <div class="welcome-content">
+                <div class="welcome-card">
+                    <div class="tagline">Let's cross the river together.</div>
+                    <h1>Your journey<br>starts here.</h1>
+                    <p class="welcome-description">Reserve your seat, track your ferry, and keep your boarding ticket in one place.</p>
+                    <div class="welcome-features">
+                        <div class="feature"><i data-lucide="armchair"></i><span>Reserve</span></div>
+                        <div class="feature"><i data-lucide="navigation"></i><span>Track</span></div>
+                        <div class="feature"><i data-lucide="qr-code"></i><span>Board</span></div>
+                    </div>
+                    <div class="welcome-buttons">
+                        <a href="register.html" class="btn btn-outline"><i data-lucide="user-round-plus"></i><span>Register</span><i data-lucide="arrow-right" class="button-arrow"></i></a>
+                        <a href="login.html" class="btn btn-outline"><i data-lucide="log-in"></i><span>Log in</span><i data-lucide="arrow-right" class="button-arrow"></i></a>
+                        <div class="staff-divider">Authorized personnel</div>
+                        <a href="staff-login.html" class="btn btn-outline staff-login-link"><i data-lucide="shield-check"></i><span>Staff Login</span><i data-lucide="arrow-right" class="button-arrow"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        if (window.lucide) { lucide.createIcons(); }
+    </script>
+</body>
+</html>

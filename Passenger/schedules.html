@@ -1,0 +1,679 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Schedules & Availability | AGOS</title>
+
+    <link rel="icon"
+        href="../assets/logos/agos-logo.png"
+        type="image/png">
+
+    <link rel="stylesheet"
+        href="../css/global.css">
+
+    <link rel="stylesheet"
+        href="../css/schedules.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+
+</head>
+
+<body class="schedules-page">
+
+    <div class="schedules-layout"
+        data-protected hidden>
+
+        <!-- ============================= -->
+        <!-- DESKTOP SIDEBAR               -->
+        <!-- ============================= -->
+
+        <aside class="schedules-sidebar">
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="../assets/logos/agos-logo.png"
+                    alt="AGOS Logo">
+
+                <p>Passenger Portal</p>
+
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="dashboard.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="house"></i>
+                    <span>Home</span>
+
+                </a>
+
+                <a href="schedules.html"
+                    class="sidebar-link active"
+                    aria-current="page">
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Schedules</span>
+
+                </a>
+
+                <a href="tracking.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="map-pin"></i>
+                    <span>Live Tracking</span>
+
+                </a>
+
+                <a href="announcements.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="bell"></i>
+                    <span>Announcements</span>
+
+                </a>
+
+                <a href="bookings.html" class="sidebar-link">
+
+                    <i data-lucide="ticket"></i>
+                    <span>My Booking</span>
+
+                </a>
+
+                <a href="account.html" class="sidebar-link">
+
+                    <i data-lucide="user-round"></i>
+                    <span>Account</span>
+
+                </a>
+
+            </nav>
+
+            <button type="button"
+                class="sidebar-logout"
+                data-logout>
+
+                <i data-lucide="log-out"></i>
+                <span>Logout</span>
+
+            </button>
+
+        </aside>
+
+
+        <!-- ============================= -->
+        <!-- MAIN CONTENT                  -->
+        <!-- ============================= -->
+
+        <main class="schedules-main">
+
+
+            <!-- PAGE HEADER -->
+
+            <header class="schedules-header">
+
+                <a href="dashboard.html"
+                    class="schedules-back"
+                    aria-label="Back to dashboard">
+
+                    <i data-lucide="arrow-left"></i>
+
+                </a>
+
+                <div class="schedules-heading">
+
+                    <h1>Schedules & Availability</h1>
+
+                    <p>Choose your departure</p>
+
+                </div>
+
+                <button type="button"
+                    class="schedules-help"
+                    id="scheduleHelpButton"
+                    aria-label="Schedule information"
+                    disabled>
+
+                    <i data-lucide="circle-help"></i>
+
+                </button>
+
+            </header>
+
+
+            <div class="schedules-content">
+
+
+                <!-- TRIP SUMMARY -->
+
+                <section class="trip-summary">
+
+                    <div class="trip-summary-top">
+
+                        <h2 id="tripSummaryRoute">
+
+                            Select your stations
+
+                        </h2>
+
+                        <button type="button"
+                            class="edit-trip-button"
+                            id="editTripButton"
+                            disabled>
+
+                            Edit
+
+                        </button>
+
+                    </div>
+
+                    <div class="trip-summary-details">
+
+                        <i data-lucide="calendar-days"></i>
+
+                        <span id="scheduleCurrentDate">
+
+                            Loading date...
+
+                        </span>
+
+                        <span class="summary-separator">
+                            ·
+                        </span>
+
+                        <span>1 passenger</span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STATION SELECTION -->
+
+                <section class="station-selection"
+                    id="stationSelection" hidden>
+
+                    <h2>Plan Your Trip</h2>
+
+                    <form id="stationSelectionForm">
+
+                        <div class="station-field">
+
+                            <label for="originStation">
+
+                                Boarding Station
+
+                            </label>
+
+                            <div class="station-select-wrapper">
+
+                                <i data-lucide="map-pin"></i>
+
+                                <select id="originStation"
+                                    required disabled>
+
+                                    <option value="">
+
+                                        Select boarding station
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="station-field">
+
+                            <label for="destinationStation">
+
+                                Destination Station
+
+                            </label>
+
+                            <div class="station-select-wrapper">
+
+                                <i data-lucide="flag"></i>
+
+                                <select id="destinationStation"
+                                    required disabled>
+
+                                    <option value="">
+
+                                        Select destination
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <p class="route-direction"
+                            id="scheduleRouteDirection">
+
+                            Select your stations.
+
+                        </p>
+
+                        <button type="submit"
+                            class="find-schedules-button"
+                            id="findSchedulesButton"
+                            disabled>
+
+                            Find Schedules
+
+                            <i data-lucide="arrow-right"></i>
+
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- AVAILABILITY LEGEND -->
+
+                <section class="availability-legend"
+                    aria-label="Availability indicators">
+
+                    <div class="legend-item limited">
+
+                        <span class="legend-dot"></span>
+
+                        <span>Limited</span>
+
+                    </div>
+
+                    <div class="legend-item available">
+
+                        <span class="legend-dot"></span>
+
+                        <span>Available</span>
+
+                    </div>
+
+                    <div class="legend-item full">
+
+                        <span class="legend-dot"></span>
+
+                        <span>Full</span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STATUS MESSAGE -->
+
+                <div class="schedules-message"
+                    id="schedulesMessage"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+
+                <!-- SCHEDULE LIST HEADER -->
+
+                <div class="schedule-list-header">
+
+                    <div>
+
+                        <h2>Available Trips</h2>
+
+                        <p id="scheduleResultCount">
+
+                            Loading schedules...
+
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                        class="refresh-schedules-button"
+                        id="refreshSchedulesButton"
+                        aria-label="Refresh schedules"
+                        disabled>
+
+                        <i data-lucide="refresh-cw"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- LOADING STATE -->
+
+                <section class="schedule-loading"
+                    id="scheduleLoading"
+                    role="status">
+
+                    <div class="schedule-spinner"></div>
+
+                    <p>Loading ferry schedules...</p>
+
+                </section>
+
+
+                <!-- EMPTY STATE -->
+
+                <section class="schedule-empty"
+                    id="scheduleEmpty" hidden>
+
+                    <div class="schedule-empty-icon">
+
+                        <i data-lucide="calendar-clock"></i>
+
+                    </div>
+
+                    <h3 id="scheduleEmptyTitle">
+
+                        No available trips
+
+                    </h3>
+
+                    <p id="scheduleEmptyDescription">
+
+                        There are currently no published
+                        ferry trips for your selected stations.
+
+                    </p>
+
+                </section>
+
+
+                <!-- DYNAMIC SCHEDULE CARDS -->
+
+                <section class="schedule-list"
+                    id="scheduleList"
+                    aria-label="Ferry departure schedules"
+                    aria-live="polite">
+
+                    <!--
+                        Schedule cards will be generated
+                        dynamically using schedules.js.
+
+                        No hardcoded schedules or seat counts.
+                    -->
+
+                </section>
+
+
+                <!-- OFFICIAL TIMETABLE -->
+
+                <section class="official-timetable"
+                    id="officialTimetable" hidden>
+
+                    <details>
+
+                        <summary>
+
+                            <i data-lucide="calendar-days"></i>
+
+                            <span>Official Ferry Timetable</span>
+
+                        </summary>
+
+                        <p class="timetable-description">
+
+                            Official schedules are subject to
+                            daily ferry deployment and service
+                            availability.
+
+                        </p>
+
+                        <div id="officialTimetableList"></div>
+
+                    </details>
+
+                </section>
+
+
+                <!-- BOARDING REMINDER -->
+
+                <section class="boarding-reminder">
+
+                    <i data-lucide="info"></i>
+
+                    <div>
+
+                        <h3>Boarding Reminder</h3>
+
+                        <p>
+
+                            Please check in at your boarding
+                            station at least 30 minutes before
+                            your scheduled departure.
+
+                            Unscanned reservations will be
+                            released at the check-in cutoff.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CONTINUE BUTTON -->
+
+                <div class="schedule-actions">
+
+                    <button type="button"
+                        class="continue-schedule-button"
+                        id="continueScheduleButton"
+                        disabled>
+
+                        <span>Continue</span>
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <!-- ============================= -->
+        <!-- MOBILE BOTTOM NAVIGATION      -->
+        <!-- ============================= -->
+
+        <nav class="schedules-bottom-nav"
+            aria-label="Passenger navigation">
+
+            <a href="dashboard.html"
+                class="bottom-nav-item">
+
+                <i data-lucide="house"></i>
+
+                <span>Home</span>
+
+            </a>
+
+            <a href="schedules.html"
+                class="bottom-nav-item active"
+                aria-current="page">
+
+                <i data-lucide="calendar-days"></i>
+
+                <span>Schedules</span>
+
+            </a>
+
+            <a href="announcements.html"
+                class="bottom-nav-item">
+
+                <i data-lucide="bell"></i>
+
+                <span>Announcement</span>
+
+            </a>
+
+            <a href="bookings.html" class="bottom-nav-item">
+
+                <i data-lucide="ticket"></i>
+
+                <span>My Booking</span>
+
+            </a>
+
+            <a href="account.html" class="bottom-nav-item">
+
+                <i data-lucide="user-round"></i>
+
+                <span>Account</span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- ============================= -->
+        <!-- HELP DIALOG                   -->
+        <!-- ============================= -->
+
+        <dialog class="schedule-help-dialog"
+            id="scheduleHelpDialog">
+
+            <div class="help-dialog-header">
+
+                <h2>Schedule Information</h2>
+
+                <form method="dialog">
+
+                    <button type="submit"
+                        class="close-help-button"
+                        aria-label="Close information">
+
+                        <i data-lucide="x"></i>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="help-dialog-content">
+
+                <p>
+
+                    Select your boarding and destination
+                    stations to view today's published
+                    ferry trips.
+
+                </p>
+
+                <h3>Availability Indicators</h3>
+
+                <div class="help-legend">
+
+                    <p>
+                        <span class="legend-dot available"></span>
+                        Available — More than 5 reservation slots.
+                    </p>
+
+                    <p>
+                        <span class="legend-dot limited"></span>
+                        Limited — 1 to 5 reservation slots.
+                    </p>
+
+                    <p>
+                        <span class="legend-dot full"></span>
+                        Full — No reservation slots remaining.
+                    </p>
+
+                </div>
+
+                <h3>Reservation Guidelines</h3>
+
+                <ul>
+
+                    <li>
+                        Reservations are for the current day only.
+                    </li>
+
+                    <li>
+                        Only one reservation slot per account
+                        per trip is allowed.
+                    </li>
+
+                    <li>
+                        Check in at least 30 minutes before
+                        departure.
+                    </li>
+
+                    <li>
+                        Unscanned reservations are released
+                        at the check-in cutoff.
+                    </li>
+
+                    <li>
+                        Ferry operations may be delayed
+                        or cancelled by authorized personnel.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <form method="dialog">
+
+                <button type="submit"
+                    class="help-done-button">
+
+                    Understood
+
+                </button>
+
+            </form>
+
+        </dialog>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- JAVASCRIPT FILES              -->
+    <!-- ============================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../js/supabase.js"></script>
+
+    <script src="../js/auth-guard.js"></script>
+
+    <script src="../js/schedules.js"></script>
+
+    <script src="../js/logout.js"></script>
+
+    <script>
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+    </script>
+
+</body>
+
+</html>
