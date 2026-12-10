@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,6 +22,8 @@
     <!-- AGOS Scripts -->
     <script defer src="../js/supabase.js"></script>
     <script defer src="../js/central-admin-guard.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script defer src="../js/central-admin.js"></script>
 </head>
 
@@ -792,8 +793,7 @@
                         <div>
                             <h1>Schedule Management</h1>
                             <p>
-                                Manage fixed schedules and
-                                daily ferry assignments.
+                                Manage permanent routes, timetables and daily ferry operations.
                             </p>
                         </div>
 
@@ -801,12 +801,12 @@
 
                     <div id="scheduleManagementContent" class="panel module-content">
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-<label>Operation mode <select id="smMode"><option value="development">Demo operations</option><option value="official">Official operations</option></select></label>
+<label>Operation mode <select id="smMode"><option value="official">Official operations</option><option value="development">Development operations</option></select></label>
 <label>Operating date <input type="date" id="smDate"></label>
 <button type="button" class="secondary-button" id="smRefresh">Refresh</button></div>
-<p id="smSummary"></p><p id="smMessage" role="status" aria-live="polite"></p>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="secondary-button" data-sm-tab="schedules">Fixed schedules</button><button type="button" class="secondary-button" data-sm-tab="assignments">Daily assignments</button><button type="button" class="secondary-button" data-sm-tab="trips">Trips</button></div>
-<div id="smRecords"></div></div>
+<div id="smRoutes" class="sm-route-grid"></div><p id="smSummary"></p><p id="smMessage" role="status" aria-live="polite"></p>
+<div class="sm-tabs"><button type="button" class="secondary-button" data-sm-tab="home">Routes</button><button type="button" class="secondary-button" data-sm-tab="schedules">Fixed schedules</button><button type="button" class="secondary-button" data-sm-tab="custom">Custom schedules</button><button type="button" class="secondary-button" data-sm-tab="assignments">Daily assignments</button><button type="button" class="secondary-button" data-sm-tab="trips">Active / draft trips</button><button type="button" class="secondary-button" data-sm-tab="history">Operation History Logs</button></div>
+<div id="smAssignPanel" hidden></div><div id="smCustom"></div><div id="smRecords"></div></div>
 </section>
 
                 <!-- LIVE MONITORING -->
@@ -830,7 +830,7 @@
                     <div id="liveMonitoringContent"
                          class="panel module-content">
 
-                        <div id="fullTrackingMap"
+                        <div class="lm-toolbar"><label>Fleet <select id="lmFleet"><option value="official">Official</option><option value="development">Development</option><option value="all">All ferries</option></select></label><label>Route <select id="lmRoute"><option value="all">All routes</option><option value="DS">Downstream</option><option value="US">Upstream</option></select></label><button type="button" class="secondary-button" id="lmRefresh">Refresh</button><button type="button" class="secondary-button" id="lmFit">Fit ferries</button></div><p id="lmStatus" role="status">Waiting for data.</p><div id="fullTrackingMap"
                              class="full-tracking-map">
 
                             <div class="empty-state">
@@ -840,6 +840,7 @@
                             </div>
 
                         </div>
+                        <div id="lmRecords" class="lm-records"></div>
 
                     </div>
 

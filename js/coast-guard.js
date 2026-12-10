@@ -1,4 +1,3 @@
-
 // ========================================
 // AGOS - COAST GUARD DASHBOARD
 // ========================================
@@ -948,4 +947,9 @@ supabaseClient.auth.onAuthStateChange(
 // START DASHBOARD
 // ========================================
 
+document.getElementById('cgRetryGps')?.addEventListener('click', () => {
+    const trip = cgTrips.find(isCgTripOngoing);
+    if (cgOfficerId && trip) FerryTracking.retry(trip.trip_id);
+    else showCgMessage('Start an authorized ferry trip before retrying GPS.', 'warning');
+});
 initializeCgDashboard();

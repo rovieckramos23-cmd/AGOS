@@ -1,4 +1,3 @@
-
 // ========================================
 // AGOS - FERRY GPS TRACKING ENGINE
 // ========================================
@@ -41,6 +40,33 @@ const FerryTracking = (() => {
     let trackingVersion = 0;
 
     let latestPosition = null;
+    let blockedTripId = null;
+    let lastSentTimestamp = 0;
+    let map, marker, accuracyCircle;
+    const mapNote = document.getElementById('cgMapNote');
+    function mapMessage(message) { if(mapNote) mapNote.textContent = message; }
+    function clearMap() {
+        if(marker) { marker.remove(); marker = null; }
+        if(accuracyCircle) { accuracyCircle.remove(); accuracyCircle = null; }
+        mapMessage('Waiting for a transmitted GPS position.');
+    }
+    function showMapPosition(position) {
+        if(!window.L || !document.getElementById('cgLiveMap')) { mapMessage('Map unavailable; GPS transmission is independent.'); return; }
+        try {
+            const point = [position.coords.latitude, position.coords.longitude];
+            if(!map) {
+                map = L.map('cgLiveMap').setView(point, 16);
+                L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+            }
+            map.invalidateSize();
+            if(!marker) marker = L.marker(point).addTo(map).bindTooltip('Last transmitted ferry position');
+            else marker.setLatLng(point);
+            if(!accuracyCircle) accuracyCircle = L.circle(point,{radius:position.coords.accuracy}).addTo(map);
+            else accuracyCircle.setLatLng(point).setRadius(position.coords.accuracy);
+            map.panTo(point);
+            mapMessage('Last transmitted GPS reading: '+formatTime(position.timestamp));
+        } catch (_) { mapMessage('Map unavailable; GPS transmission is independent.'); }
+    }
 
 
     // ====================================
@@ -242,6 +268,7 @@ const FerryTracking = (() => {
 
 
         const now = Date.now();
+        if (position.timestamp <= lastSentTimestamp) return;
 
         if (now - lastAttemptAt < UPDATE_INTERVAL) {
 
@@ -346,6 +373,8 @@ const FerryTracking = (() => {
             if (data === true) {
 
                 lastTransmissionAt = Date.now();
+                lastSentTimestamp = position.timestamp;
+                showMapPosition(position);
 
                 elements.lastTransmission.textContent =
                     formatTime(lastTransmissionAt);
@@ -472,7 +501,9 @@ const FerryTracking = (() => {
 
             case 1:
 
+                const deniedTrip = activeTripId;
                 stop();
+                blockedTripId = deniedTrip;
 
                 setStatus("Permission Denied", "error");
 
@@ -550,6 +581,7 @@ const FerryTracking = (() => {
         if (elapsed >= LOST_THRESHOLD) {
 
             setStatus("Signal Lost", "signal-lost");
+            mapMessage("Signal lost: marker is not a live position.");
 
             setNotice(
 
@@ -560,6 +592,7 @@ const FerryTracking = (() => {
         } else if (elapsed >= STALE_THRESHOLD) {
 
             setStatus("Stale Location", "stale");
+            mapMessage("Stale GPS: marker shows last transmitted position.");
 
             setNotice(
 
@@ -593,7 +626,7 @@ const FerryTracking = (() => {
 
     function start(tripId) {
 
-        if (!tripId) {
+        if (!tripId || blockedTripId === tripId) {
 
             return false;
 
@@ -653,6 +686,7 @@ const FerryTracking = (() => {
         isSending = false;
 
         lastAttemptAt = 0;
+        lastSentTimestamp = 0;
 
         lastTransmissionAt = 0;
 
@@ -779,6 +813,7 @@ const FerryTracking = (() => {
         latestPosition = null;
 
         lastAttemptAt = 0;
+        lastSentTimestamp = 0;
 
         lastTransmissionAt = 0;
 
@@ -786,6 +821,7 @@ const FerryTracking = (() => {
 
 
         resetDisplay();
+        clearMap();
 
         setStatus("Standby");
 
@@ -859,7 +895,8 @@ const FerryTracking = (() => {
 
         stop,
 
-        getState
+        getState,
+        retry(tripId) { blockedTripId = null; stop(); return start(tripId); }
 
     };
 

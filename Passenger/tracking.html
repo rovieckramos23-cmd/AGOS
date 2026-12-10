@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -193,7 +192,7 @@
 
                         <span class="map-live-dot"></span>
 
-                        PASIG RIVER · LIVE POSITION
+                        <span id="trackingMapLabel">PASIG RIVER · TRACKING</span>
 
                     </div>
 
@@ -283,7 +282,7 @@
 
                             <div class="metric-details">
 
-                                <span>ETA</span>
+                                <span>SCHEDULED ARRIVAL</span>
 
                                 <strong id="trackingEta">
                                     Unavailable
@@ -373,7 +372,7 @@
 
                     <div class="signal-update">
 
-                        <span>Last updated</span>
+                        <span>Last GPS reading (PHT)</span>
 
                         <strong id="trackingLastUpdate">
                             —
@@ -381,6 +380,7 @@
 
                     </div>
 
+                <div class="signal-update"><span>GPS accuracy</span><strong id="trackingAccuracy">—</strong></div>
                 </section>
 
 
@@ -405,10 +405,9 @@
 
                 <button id="viewBoardingTicketButton"
                         class="boarding-ticket-button"
-                        type="button"
-                        disabled>
+                        type="button">
 
-                    <span>View My Boarding Ticket</span>
+                    <span>View My Bookings</span>
 
                     <i data-lucide="ticket"></i>
 

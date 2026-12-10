@@ -28,7 +28,7 @@ let trackingRealtimePending = false;
 const TRACKING_DEFAULT_CENTER = [14.5830, 121.0250];
 const TRACKING_DEFAULT_ZOOM = 13;
 
-const TRACKING_REFRESH_INTERVAL = 15000;
+const TRACKING_REFRESH_INTERVAL = 10000;
 const TRACKING_STALE_THRESHOLD = 30000;
 const TRACKING_LOST_THRESHOLD = 60000;
 
@@ -694,11 +694,11 @@ function formatTrackingSpeed(speed) {
         return "—";
     }
 
-    // Convert meters per second to knots
+    // Convert meters per second to kilometers per hour
 
-    const knots = speed * 1.943844;
+    const knots = speed * 3.6;
 
-    return knots.toFixed(1) + " kn";
+    return knots.toFixed(1) + " km/h";
 
 }
 
@@ -992,7 +992,7 @@ function updateTrackingFerryMarker(ferry, state) {
         trackingMarkerTripId = ferry.trip_id;
 
         trackingMarkerState = state;
-
+        trackingMap.setView(position, Math.max(trackingMap.getZoom(), 15), {animate:false});
 
         console.log(
 
@@ -1166,10 +1166,7 @@ function updateTrackingSignal() {
             const serverNow =
                 Date.now() + trackingServerOffset;
 
-            const age = Math.max(
-                0,
-                serverNow - timestamp
-            );
+            const age = timestamp > serverNow + 10000 ? Infinity : Math.max(0, serverNow - timestamp);
 
             lastUpdate = formatTrackingTime(
                 ferry.recorded_at
@@ -1238,6 +1235,10 @@ function updateTrackingSignal() {
 
     }
 
+
+    const accuracy = document.getElementById("trackingAccuracy");
+    accuracy.textContent = ferry && !trackingDataFailed && ["live", "stale", "lost"].includes(state) && ferry.accuracy != null && Number.isFinite(Number(ferry.accuracy)) && Number(ferry.accuracy) >= 0 ? "±" + Math.round(Number(ferry.accuracy)) + " m" : "—";
+    document.getElementById("trackingMapLabel").textContent = isFresh ? "PASIG RIVER · LIVE POSITION" : ["stale", "lost"].includes(state) ? "PASIG RIVER · LAST KNOWN POSITION" : "PASIG RIVER · TRACKING";
 
     // Only show speed from a fresh GPS reading
 
@@ -1393,10 +1394,8 @@ function displaySelectedTrackingFerry() {
         ferry.destination_station || "—";
 
 
-    // ETA is not implemented yet
-
-    trackingElements.eta.textContent =
-        "Unavailable";
+    // Scheduled arrival is not a predicted ETA.
+    trackingElements.eta.textContent = formatTrackingTime(ferry.scheduled_end_at);
 
 
     // Update GPS and speed
@@ -1899,7 +1898,7 @@ function startActiveTracking() {
     }
 
 
-    // Refresh ferry data every 15 seconds
+    // Refresh ferry data every 10 seconds
 
     trackingRefreshTimer = setInterval(
 
@@ -2125,4 +2124,7 @@ window.addEventListener("pageshow", function () {
 // START PASSENGER TRACKING PAGE
 // ========================================
 
+document.getElementById("viewBoardingTicketButton").addEventListener("click", function () {
+    if (!trackingLayout.hidden) window.location.assign("bookings.html");
+});
 initializePassengerTracking();
