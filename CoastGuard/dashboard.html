@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -35,6 +34,7 @@
         }
     </style>
 
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 
 <body class="coast-guard-page">
@@ -451,7 +451,10 @@
                     </div>
 
 
-                    <div class="cg-gps-notice">
+                    <div id="cgLiveMap" aria-label="Last transmitted ferry location"></div>
+<p id="cgMapNote" class="cg-map-note" role="status">Waiting for a transmitted GPS position.</p>
+<button type="button" id="cgRetryGps" class="cg-button cg-button-primary">Retry GPS</button>
+<div class="cg-gps-notice">
 
                         <i data-lucide="info"></i>
 
@@ -642,7 +645,8 @@
 
     <!-- GPS Tracking -->
 
-    <script src="../js/ferry-tracking.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../js/ferry-tracking.js"></script>
 
 
     <!-- Dashboard Operations -->
