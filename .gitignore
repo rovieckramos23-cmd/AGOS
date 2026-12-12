@@ -1,0 +1,48 @@
+# ------------------------------------------------------------
+# Secrets: never commit these. See AGENTS.md, "Rules for every change".
+# The Supabase *publishable* key in js/supabase.js is public by design
+# and is intentionally NOT ignored.
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+key.properties
+service-account*.json
+supabase/.temp/
+supabase/.branches/
+
+# ------------------------------------------------------------
+# Dependencies and build output
+# ------------------------------------------------------------
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+
+# ------------------------------------------------------------
+# Flutter / Android (agos_flutter on the agosAPK branch)
+# ------------------------------------------------------------
+.dart_tool/
+.flutter-plugins*
+.packages
+agos_flutter/build/
+android/.gradle/
+local.properties
+*.apk
+*.aab
+
+# ------------------------------------------------------------
+# OS and editor files
+# ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.log
